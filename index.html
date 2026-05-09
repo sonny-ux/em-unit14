@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>E&amp;M · Unit 14: Diffraction, Resolution &amp; Quantum Beginnings</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;600;700&display=swap');</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f4f5f9;--surf:#ffffff;--card:#ffffff;--card2:#f0f1f7;--border:#e2e4ef;--border2:#cdd0e3;--accent:#6d28d9;--adim:#ede9fe;--blue:#047857;--bdim:#d1fae5;--amber:#b45309;--amdim:#fef9c3;--rose:#be123c;--rdim:#ffe4e6;--text:#111827;--text2:#374151;--muted:#9ca3af;--ok:#059669;--err:#dc2626;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:16px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+.hdr{flex-shrink:0;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surf);border-bottom:1px solid var(--border)}
+.hdr-badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:var(--bg);background:var(--accent);padding:4px 8px;border-radius:5px;flex-shrink:0}
+.hdr-title{font-size:13px;font-weight:700}
+.hdr-sub{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.05em}
+.hdr-pts{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);background:var(--adim);border:1px solid #c4b5fd;padding:4px 10px;border-radius:20px;flex-shrink:0}
+.prog{flex-shrink:0;height:2px;background:var(--border)}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));transition:width .5s ease;width:0%}
+.snav{flex-shrink:0;display:flex;gap:3px;padding:8px 12px;overflow-x:auto;scrollbar-width:none;background:var(--surf);border-bottom:1px solid var(--border)}
+.snav::-webkit-scrollbar{display:none}
+.stab{flex-shrink:0;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;transition:all .15s;white-space:nowrap}
+.stab:hover{color:var(--text);border-color:var(--accent)}
+.stab.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.scroll{flex:1;overflow-y:auto;padding:16px 14px 80px;-webkit-overflow-scrolling:touch}
+.inner{max-width:820px;margin:0 auto}
+.section{display:none}.section.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem}
+.card-title{font-size:1.1rem;font-weight:600;color:var(--accent);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.card-title .icon{font-size:1.2rem}
+.card p{color:var(--text2);margin-bottom:.6rem}
+.card p:last-child{margin-bottom:0}
+.box{background:var(--card2);border:1px solid var(--border2);border-radius:8px;padding:1rem 1.2rem;margin:.75rem 0}
+.box.accent{border-color:var(--accent);background:var(--adim)}
+.box.blue{border-color:var(--blue);background:var(--bdim)}
+.box.rose{border-color:var(--rose);background:var(--rdim)}
+.box.amber{border-color:var(--amber);background:var(--amdim)}
+.eq{font-size:1.05rem;text-align:center;padding:.5rem 0;overflow-x:auto}
+.canvas-wrap{background:var(--card2);border:1px solid var(--border2);border-radius:10px;overflow:hidden;margin:1rem 0;position:relative}
+canvas{display:block;width:100%;height:auto}
+.canvas-label{position:absolute;top:.5rem;left:.75rem;font-size:.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+.ctrl-row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;padding:.75rem 1rem;background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px}
+.ctrl-row label{font-size:.8rem;color:var(--text2);display:flex;flex-direction:column;gap:.25rem;flex:1;min-width:120px}
+.ctrl-row input[type=range]{accent-color:var(--accent);width:100%}
+.ctrl-row span{font-size:.75rem;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin:.5rem 0}
+.tbl th{background:var(--card2);color:var(--text2);font-weight:500;padding:.5rem .75rem;text-align:left;border:1px solid var(--border)}
+.tbl td{padding:.5rem .75rem;border:1px solid var(--border);color:var(--text2)}
+.quiz-wrap{margin-top:1.5rem}
+.q-block{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1rem}
+.q-header{display:flex;align-items:flex-start;gap:.75rem;margin-bottom:1rem}
+.q-num{background:var(--adim);color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:.15rem .5rem;font-size:.75rem;font-weight:600;white-space:nowrap}
+.q-tag{background:var(--bdim);color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:.15rem .5rem;font-size:.7rem;font-weight:500;white-space:nowrap}
+.q-tag.hw{background:var(--rdim);color:var(--rose);border-color:var(--rose)}
+.q-text{color:var(--text);font-size:.95rem;line-height:1.6;flex:1}
+.opts{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.75rem}
+.opt-btn{background:var(--card2);border:1px solid var(--border2);border-radius:7px;padding:.6rem .9rem;text-align:left;color:var(--text2);font-size:.88rem;cursor:pointer;transition:all .18s;line-height:1.4}
+.opt-btn:hover{border-color:var(--accent);color:var(--text)}
+.opt-btn.correct{background:#dcfce7;border-color:var(--ok);color:var(--ok)}
+.opt-btn.wrong{background:#fee2e2;border-color:var(--err);color:var(--err)}
+.opt-btn:disabled{cursor:default}
+.num-input-row{display:flex;gap:.5rem;align-items:center}
+.num-input-row input{background:var(--card2);border:1px solid var(--border2);border-radius:6px;padding:.5rem .75rem;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.9rem;width:160px}
+.num-input-row input:focus{outline:none;border-color:var(--accent)}
+.check-btn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:.5rem 1rem;font-size:.85rem;font-weight:600;cursor:pointer}
+.check-btn:hover{filter:brightness(1.1)}
+.feedback{font-size:.85rem;padding:.6rem .9rem;border-radius:6px;margin-top:.5rem;display:none}
+.feedback.ok{background:#dcfce7;color:var(--ok);border:1px solid var(--ok)}
+.feedback.err{background:#fee2e2;color:var(--err);border:1px solid var(--err)}
+.hint-btn{background:none;border:1px solid var(--muted);color:var(--muted);border-radius:6px;padding:.3rem .7rem;font-size:.78rem;cursor:pointer;margin-top:.5rem}
+.hint-btn:hover{border-color:var(--text2);color:var(--text2)}
+.hint-text{font-size:.82rem;color:var(--text2);margin-top:.4rem;padding:.5rem .75rem;background:var(--card2);border-radius:6px;display:none}
+.final-submit-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:.7rem 2rem;font-size:1rem;font-weight:700;cursor:pointer;margin-top:1rem}
+.final-submit-btn:hover{filter:brightness(1.1)}
+.final-submit-btn:disabled{opacity:.5;cursor:default}
+.sec-header{margin-bottom:1.4rem}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.sec-title{font-family:'Crimson Pro',serif;font-size:26px;font-weight:600;line-height:1.15;margin-bottom:6px;color:var(--text)}
+.sec-sub{font-size:14px;color:var(--text2);font-weight:300}
+.prose{font-size:15px;line-height:1.8;color:var(--text2);font-weight:300;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-badge">E&amp;M · 14</div>
+  <div>
+    <div class="hdr-title">Diffraction, Resolution &amp; Quantum Beginnings</div>
+    <div class="hdr-sub">Unit 14 · Columbia PHYS · Hailey</div>
+  </div>
+  <div class="hdr-pts" id="scoreEl">0 pts</div>
+</div>
+<div class="prog"><div class="prog-fill" id="progFill"></div></div>
+
+<div class="snav" id="tabBar">
+  <button class="stab active" onclick="go(0)">1 · Single-Slit</button>
+  <button class="stab" onclick="go(1)">2 · Rayleigh Criterion</button>
+  <button class="stab" onclick="go(2)">3 · LIGO</button>
+  <button class="stab" onclick="go(3)">4 · Bragg Diffraction</button>
+  <button class="stab" onclick="go(4)">5 · de Broglie</button>
+  <button class="stab" onclick="go(5)">6 · Schrödinger</button>
+  <button class="stab" onclick="go(6)">7 · Practice</button>
+</div>
+
+<div class="scroll"><div class="inner">
+
+<div class="section active" id="sec0">
+  <div class="sec-header">
+    <div class="eyebrow">Unit 14 · Section 1</div>
+    <div class="sec-title">Single-Slit Diffraction</div>
+    <div class="sec-sub">Huygens wavelets across a finite aperture · sinc² intensity envelope · missing orders in double-slit · Fourier connection</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">〰️</span> Beyond Point Sources: Finite Slit Width</div>
+    <p class="prose">In Unit 13, when we analyzed the double-slit experiment, we treated each slit as an infinitesimally thin point source — a mathematical idealization. Real slits have a finite width $a$. When the slit width $a$ becomes comparable to the wavelength $\lambda$, a new effect appears that the two-slit formula completely misses: the slit <em>itself</em> diffracts the light. This is single-slit diffraction, and it imposes a slowly varying envelope on the sharp double-slit fringes.</p>
+    <p class="prose">The Huygens–Fresnel principle gives us the physical picture. Rather than treating the slit as a single point source, we recognize that every point along the slit width from $x = -a/2$ to $x = +a/2$ is its own source of a secondary wavelet. When we want to know the electric field at a distant screen point $P$ located at angle $\theta$ from the slit axis, we must sum up contributions from all these infinitely many point sources, each with its own travel distance and therefore its own phase.</p>
+    <div class="box">
+      <p style="font-weight:600;font-size:.9rem;margin-bottom:.4rem">Phase accumulated from a point at position $x$ within the slit:</p>
+      <p style="font-size:.88rem;color:var(--text2)">A wavelet from position $x$ (measured from the slit center) travels a distance $x\sin\theta$ farther to reach point $P$ than a wavelet from the center does. The extra path $x\sin\theta$ corresponds to a phase shift $\phi(x) = kx\sin\theta$ where $k = 2\pi/\lambda$ is the wavenumber. So contributions from different parts of the slit arrive at $P$ with different phases, and partial cancellations create the diffraction pattern.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">∫</span> Integrating Huygens Wavelets</div>
+    <p class="prose">Let $A$ be the amplitude per unit length of the slit (a constant determined by the incident wave intensity). The total electric field at $P$ is the integral of $A\,e^{-ikx\sin\theta}$ over the slit width. This integral is exact and elementary — it is simply a sinc function.</p>
+    <div class="box">
+      <div class="eq">$$E_P = A\int_{-a/2}^{a/2} e^{-ikx\sin\theta}\,dx = Aa\cdot\frac{\sin(\beta)}{\beta}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.5rem">where $\beta \equiv \dfrac{ka\sin\theta}{2} = \dfrac{\pi a\sin\theta}{\lambda}$ is half the total phase difference across the slit. The combination $Aa = E_0$ is the amplitude that would result if all parts of the slit were perfectly in phase (i.e. at $\theta = 0$). The factor $\sin\beta/\beta$ is the normalized sinc function.</p>
+    </div>
+    <p>Intensity is proportional to $|E_P|^2$. Normalizing to the on-axis intensity $I_0$:</p>
+    <div class="box accent">
+      <div class="eq">$$\frac{I}{I_0} = \left(\frac{\sin\beta}{\beta}\right)^2 \equiv \mathrm{sinc}^2(\beta), \qquad \beta = \frac{\pi a\sin\theta}{\lambda}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">This is the complete single-slit diffraction pattern. Note that $\lim_{\beta\to 0}\sin\beta/\beta = 1$, confirming $I(\theta=0) = I_0$. The sinc function is the Fourier transform of a rectangle — this is not a coincidence but a deep connection explained below.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📊</span> Features of the sinc² Pattern</div>
+    <p class="prose">The sinc² function has a distinctive shape: a bright central maximum flanked by progressively weaker side lobes separated by sharp zeros. Understanding where these features fall is essential for predicting and using diffraction.</p>
+    <p class="prose">The <strong>central maximum</strong> occurs at $\theta = 0$ where $\beta = 0$ and $\mathrm{sinc}(0) = 1$, giving the full intensity $I_0$. Its half-width (to the first zero on either side) is $\theta_1 = \arcsin(\lambda/a)$, so the full angular width of the central peak is $2\theta_1 \approx 2\lambda/a$ for small angles. A narrower slit means a wider diffraction pattern — this is the fundamental wave optics tradeoff.</p>
+    <div class="box blue">
+      <p style="font-weight:600;font-size:.9rem;margin-bottom:.4rem">Minima (dark fringes): $\sin\beta = 0$, $\beta \neq 0$</p>
+      <div class="eq">$$\beta = m\pi \;\Rightarrow\; \frac{\pi a\sin\theta}{\lambda} = m\pi \;\Rightarrow\; \boxed{a\sin\theta_m = m\lambda}, \quad m = \pm1,\pm2,\ldots$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">Each integer $m$ gives a dark fringe. The first minimum at $a\sin\theta_1 = \lambda$ defines the half-width of the central peak.</p>
+    </div>
+    <div class="box">
+      <p style="font-weight:600;font-size:.9rem;margin-bottom:.4rem">Secondary maxima: approximately at $\beta \approx (m+\tfrac{1}{2})\pi$</p>
+      <div class="eq">$$\frac{I_m}{I_0} \approx \frac{1}{(m+\tfrac{1}{2})^2\pi^2}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">The first secondary maximum ($m=1$) has intensity $\approx 4/(9\pi^2) \approx 4.5\%$ of $I_0$. They fall off rapidly — by the time you reach the third side lobe, intensity is less than $1\%$ of center.</p>
+    </div>
+    <table class="tbl">
+      <tr><th>Feature</th><th>Condition</th><th>Intensity</th></tr>
+      <tr><td>Central maximum</td><td>$\beta = 0$ ($\theta = 0$)</td><td>$I_0$ (100%)</td></tr>
+      <tr><td>1st minimum</td><td>$a\sin\theta = \lambda$</td><td>0</td></tr>
+      <tr><td>1st secondary max</td><td>$\beta \approx 3\pi/2$</td><td>$\approx 4.5\%\,I_0$</td></tr>
+      <tr><td>2nd minimum</td><td>$a\sin\theta = 2\lambda$</td><td>0</td></tr>
+      <tr><td>2nd secondary max</td><td>$\beta \approx 5\pi/2$</td><td>$\approx 1.6\%\,I_0$</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">×</span> Combined Pattern: Diffraction Envelope × Interference Fringes</div>
+    <p class="prose">When you have a <em>double</em> slit where each slit has finite width $a$ and the center-to-center separation is $d$, both effects are present simultaneously. The two-slit interference formula gives rapid oscillations (fringes) and the single-slit diffraction formula gives a slowly varying envelope. The two multiply:</p>
+    <div class="box accent">
+      <div class="eq">$$\frac{I}{I_0} = \underbrace{\left(\frac{\sin\beta}{\beta}\right)^2}_{\text{diffraction envelope}} \times \underbrace{4\cos^2\!\left(\frac{kd\sin\theta}{2}\right)}_{\text{interference fringes}}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">Here $\beta = \pi a\sin\theta/\lambda$ (single-slit parameter) and $kd\sin\theta/2 = \pi d\sin\theta/\lambda$ (double-slit parameter). The envelope sets the brightness of each fringe; the fringes say where the bright spots land.</p>
+    </div>
+    <p class="prose">A striking consequence is <strong>missing orders</strong>: if a double-slit maximum coincides with a single-slit minimum, the fringe is completely suppressed. The $m$-th interference fringe falls on the $n$-th diffraction minimum when $d\sin\theta_m = m\lambda$ and $a\sin\theta_n = n\lambda$ simultaneously — this happens when $d/a = m/n$. For example if $d = 3a$, then every 3rd fringe is missing.</p>
+    <p class="prose">There is a deep reason the single-slit pattern takes the sinc form: the integral $\int_{-a/2}^{a/2} e^{-ikx\sin\theta}dx$ is precisely the <strong>Fourier transform</strong> of the rectangular aperture function $\mathrm{rect}(x/a)$. The Fourier transform of a rectangle is a sinc. This connection generalizes to any aperture shape: the far-field diffraction pattern of any aperture is the squared magnitude of the Fourier transform of that aperture's transmission function.</p>
+  </div>
+
+  <div class="canvas-wrap">
+    <div class="canvas-label">Single-slit diffraction — Huygens wavelets + intensity pattern</div>
+    <canvas id="c0" width="780" height="300"></canvas>
+  </div>
+  <div class="ctrl-row">
+    <label>Slit width $a/\lambda$
+      <input type="range" id="slitA" min="1" max="8" step="0.5" value="3">
+      <span id="slitAV">3.0</span>
+    </label>
+  </div>
+
+  <div class="quiz-wrap" id="quiz0"></div>
+</div>
+
+<div class="section" id="sec1">
+  <div class="sec-header">
+    <div class="eyebrow">Unit 14 · Section 2</div>
+    <div class="sec-title">Rayleigh Criterion &amp; Angular Resolution</div>
+    <div class="sec-sub">Circular aperture · Airy disk · $\theta_\text{min} = 1.22\lambda/D$ · Hubble · Reaper drone · the human eye</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔭</span> Diffraction as the Fundamental Limit to Imaging</div>
+    <p class="prose">Every real optical instrument — a telescope, a camera lens, the pupil of your eye — has a finite aperture. When a plane wave passes through any aperture, it diffracts: the edges bend the light inward, spreading the image of a point source into a finite-sized spot. No matter how perfect the lens, no matter how precisely ground the mirror, diffraction sets an irreducible lower bound on the size of a focused spot. This is why there is a fundamental limit to angular resolution that cannot be overcome by improving the optics.</p>
+    <p class="prose">For a <em>circular</em> aperture of diameter $D$, the 2D integral for the diffraction pattern involves a Bessel function $J_1$ rather than a simple sinc. The resulting circular pattern — called the <strong>Airy disk</strong> — consists of a bright central disc surrounded by concentric rings. The intensity pattern is:</p>
+    <div class="box">
+      <div class="eq">$$\frac{I}{I_0} = \left[\frac{2J_1(kR\theta)}{kR\theta}\right]^2, \qquad R = \frac{D}{2}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">$J_1$ is the Bessel function of the first kind of order 1. Its first zero occurs at $kR\theta = 1.22\pi$, which defines the radius of the Airy disk. About 84% of the total diffracted power falls within the central disk.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">◎</span> The Rayleigh Criterion</div>
+    <p class="prose">Suppose you are imaging two nearby point sources — two stars, two headlights far away, two spectral lines. Each produces its own Airy disk on the detector. When the two disks overlap heavily, you cannot tell whether you are seeing one object or two. Lord Rayleigh proposed the following practical criterion for when two sources are <em>just</em> resolvable:</p>
+    <div class="box accent">
+      <p style="font-weight:600;margin-bottom:.4rem">Rayleigh criterion: two point sources are just resolved when the central maximum of one Airy disk falls on the first minimum of the other.</p>
+      <div class="eq">$$\theta_\text{Rayleigh} = 1.22\frac{\lambda}{D}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">$\theta_\text{Rayleigh}$ is the minimum resolvable angular separation in radians. $D$ is the aperture diameter (lens or mirror) and $\lambda$ is the wavelength of light. The factor 1.22 comes from the first zero of $J_1$.</p>
+    </div>
+    <p class="prose">The physical scaling is easy to remember. A <strong>larger aperture</strong> $D$ collects more light and produces a smaller Airy disk, giving better resolution. A <strong>shorter wavelength</strong> $\lambda$ also improves resolution — this is why ultraviolet microscopy outresolves visible-light microscopy, and why X-rays can resolve atomic structure while visible light cannot. Resolution scales as $\lambda/D$, and the constant 1.22 is specific to the circular aperture geometry.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🛰️</span> Real Examples</div>
+    <p class="prose">To appreciate the power of this formula, consider three real instruments at very different scales. The linear resolvable distance $\Delta s$ at a distance $r$ from the aperture is $\Delta s = r\,\theta_\text{Rayleigh} = 1.22r\lambda/D$.</p>
+    <div class="box blue">
+      <p style="font-weight:600;margin-bottom:.5rem">Hubble Space Telescope: $D = 2.4\,\text{m}$, $\lambda = 500\,\text{nm}$, orbit altitude $r = 400\,\text{km}$</p>
+      <div class="eq">$$\Delta s = r\cdot\frac{1.22\lambda}{D} = 4\times10^5\,\text{m}\times\frac{1.22\times5\times10^{-7}}{2.4} \approx 0.10\,\text{m} = 10\,\text{cm}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">Hubble can resolve objects roughly 10 cm across from 400 km away. This is why it can read license plates in spy-satellite lore — the physics checks out.</p>
+    </div>
+    <div class="box amber">
+      <p style="font-weight:600;margin-bottom:.5rem">MQ-9 Reaper drone: $D \approx 0.3\,\text{m}$, $\lambda = 500\,\text{nm}$, altitude $r = 10\,\text{km}$</p>
+      <div class="eq">$$\Delta s = 1\times10^4\,\text{m}\times\frac{1.22\times5\times10^{-7}}{0.3} \approx 0.02\,\text{m} = 2\,\text{cm}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">At 10 km altitude, the Reaper can resolve features 2 cm across. At 15,000 ft ($\approx 4.6\,\text{km}$), this improves to under 1 cm — sufficient to identify individuals by facial features.</p>
+    </div>
+    <div class="box">
+      <p style="font-weight:600;margin-bottom:.5rem">Human eye: $D \approx 3\,\text{mm}$ (pupil in daylight), $\lambda = 500\,\text{nm}$, arm's length $r = 0.7\,\text{m}$</p>
+      <div class="eq">$$\Delta s = 0.7\,\text{m}\times\frac{1.22\times5\times10^{-7}}{3\times10^{-3}} \approx 1.4\times10^{-4}\,\text{m} \approx 0.14\,\text{mm}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">The eye can resolve features about 0.14 mm apart at arm's length — roughly the spacing of your fingerprint ridges. At $r = 20\,\text{m}$, this scales to about 4 mm — you can just distinguish extended fingers at that distance.</p>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <div class="canvas-label">Rayleigh criterion — Airy disk overlap and resolution</div>
+    <canvas id="c1" width="780" height="280"></canvas>
+  </div>
+  <div class="ctrl-row">
+    <label>Angular separation $\Delta\theta$ (× $\lambda/D$)
+      <input type="range" id="rayTheta" min="0.3" max="3.0" step="0.1" value="1.22">
+      <span id="rayThetaV">1.22</span>
+    </label>
+  </div>
+
+  <div class="quiz-wrap" id="quiz1"></div>
+</div>
+
+<div class="section" id="sec2">
+  <div class="sec-header">
+    <div class="eyebrow">Unit 14 · Section 3</div>
+    <div class="sec-title">LIGO &amp; the Michelson Interferometer</div>
+    <div class="sec-sub">Beam splitter · dark port · gravitational wave strain $h$ · Fabry-Perot enhancement · detuning trick</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚗️</span> The Michelson Interferometer</div>
+    <p class="prose">The Michelson interferometer is the most exquisitely sensitive length-measuring device ever built. Its basic idea is disarmingly simple: split a laser beam into two paths, send each path to a mirror and back, then recombine them and watch how the interference pattern shifts as the arm lengths change. LIGO (Laser Interferometer Gravitational-Wave Observatory) uses this principle at a scale that strains credulity — 4 km arms, and sensitivity to path length changes of $4\times10^{-18}$ meters, smaller than the diameter of a proton by a factor of 1000.</p>
+    <p class="prose">The central optical element is the <strong>beam splitter</strong> — a half-silvered mirror oriented at 45° to the incoming laser beam. A beam splitter does exactly what its name says: it reflects 50% of the incident light and transmits 50%. The reflected beam travels down one arm of the interferometer (say, the horizontal arm of length $L_x$) to mirror $M_1$ and returns. The transmitted beam travels down the perpendicular arm (the vertical arm of length $L_y$) to mirror $M_2$ and returns. Both beams arrive back at the beam splitter, where they split again and interfere. One output port returns toward the laser; the other port is the detector, where a sensitive photodiode measures the output intensity.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🌑</span> Equal Arms: The Dark Port</div>
+    <p class="prose">When both arms are exactly the same length, $L_x = L_y$, the two returning beams interfere destructively at the detector port. This might seem surprising — you have two beams returning and they cancel? Let's track the phase carefully. The beam splitter introduces a phase shift of $\pi$ (a sign flip) on reflection from the dielectric coating, but not on transmission. Following the two paths to the detector:</p>
+    <div class="box">
+      <p style="font-weight:600;font-size:.9rem;margin-bottom:.4rem">Beam 1 (reflects off splitter first, then travels to $M_1$, back, then transmits through splitter to detector):</p>
+      <div class="eq">$$E_1 = \frac{1}{\sqrt{2}}\cdot e^{-i\pi}\cdot\frac{1}{\sqrt{2}}\,E_0 = -\frac{E_0}{2}$$</div>
+    </div>
+    <div class="box">
+      <p style="font-weight:600;font-size:.9rem;margin-bottom:.4rem">Beam 2 (transmits through splitter first, travels to $M_2$, back, then reflects off splitter to detector):</p>
+      <div class="eq">$$E_2 = \frac{1}{\sqrt{2}}\cdot e^{-i\pi}\cdot\frac{1}{\sqrt{2}}\,E_0 = -\frac{E_0}{2}$$</div>
+    </div>
+    <div class="box accent">
+      <div class="eq">$$E_1 + E_2 = -\frac{E_0}{2} + \frac{E_0}{2} = 0 \qquad \Rightarrow \qquad I_\text{detector} = 0$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">This is the <strong>dark port</strong>: with equal arms, the detector sees no light at all. By energy conservation, all the light must exit the other port — back toward the laser. This is the equilibrium state; any disturbance that changes one arm length will pull power out of the dark port and onto the detector.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📐</span> Unequal Arms and the Phase Signal</div>
+    <p class="prose">Now suppose the arm lengths differ by a small amount $\Delta L = L_y - L_x$. Each arm introduces a round-trip optical phase $\phi_\text{arm} = (2\pi/\lambda)\times 2L$ (the factor of 2 because light travels out and back). The differential phase accumulated between the two arms is therefore:</p>
+    <div class="box">
+      <div class="eq">$$\Delta\phi = \frac{4\pi}{\lambda}\Delta L = \frac{4\pi}{\lambda}(L_y - L_x)$$</div>
+    </div>
+    <p>The output intensity at the detector as a function of this differential phase is:</p>
+    <div class="box blue">
+      <div class="eq">$$\frac{I}{I_0} = \sin^2\!\left(\frac{\Delta\phi}{2}\right) = \sin^2\!\left(\frac{2\pi\,\Delta L}{\lambda}\right)$$</div>
+    </div>
+    <p class="prose">This gives full-fringe modulation: as $\Delta L$ increases from 0 to $\lambda/2$, the intensity at the dark port sweeps from 0 to full brightness and back to 0.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🌊</span> Gravitational Waves and LIGO</div>
+    <p class="prose">Einstein's General Theory of Relativity predicts that accelerating massive objects distort spacetime itself and radiate these distortions outward as <strong>gravitational waves</strong> traveling at the speed of light. When a gravitational wave passes through a Michelson interferometer aligned favorably, it simultaneously stretches one arm and compresses the other — exactly the differential length change $\Delta L$ that the interferometer is designed to detect.</p>
+    <p class="prose">The amplitude of this stretching is quantified by the <strong>strain</strong> $h = \Delta L / L$, where $L$ is the (unperturbed) arm length. For the first detected gravitational wave event, GW150914 — caused by two black holes of about 29 and 36 solar masses merging roughly 1.3 billion light-years away — the strain at Earth was approximately $h \approx 10^{-21}$. With LIGO's 4 km arms:</p>
+    <div class="box amber">
+      <div class="eq">$$\Delta L = hL = 10^{-21}\times 4000\,\text{m} = 4\times10^{-18}\,\text{m}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">For reference: a proton has diameter $\approx 10^{-15}$ m. LIGO measures length changes 250 times smaller than a proton diameter. This is arguably the most precise measurement ever made.</p>
+    </div>
+    <p class="prose">LIGO amplifies this tiny signal in two ways. First, each arm contains a <strong>Fabry-Perot cavity</strong>: additional highly reflective mirrors near the beam splitter trap the light inside each arm, forcing it to bounce back and forth $N \approx 300$ times before escaping. Each round trip accumulates additional differential phase, multiplying the effective arm length by $N$. The effective phase shift from a gravitational wave is:</p>
+    <div class="box">
+      <div class="eq">$$\Delta\phi = \frac{4\pi N}{\lambda}\,\Delta L = \frac{4\pi N}{\lambda}\,hL$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">For LIGO: $N=300$, $\lambda = 1.064\,\mu\text{m}$ (Nd:YAG laser), $L = 4\,\text{km}$, $h = 10^{-21}$:</p>
+      <div class="eq">$$\Delta\phi = \frac{4\pi\times300}{1.064\times10^{-6}}\times10^{-21}\times4000 \approx 1.4\times10^{-8}\,\text{rad}$$</div>
+    </div>
+    <p class="prose">Second, LIGO does not operate exactly at the dark fringe. It applies a small deliberate <strong>detuning offset</strong> $\delta \approx 10^{-2}$ rad, biasing the operating point slightly away from pure dark. Then the gravitational wave signal $\Delta\phi$ modulates the output power around this DC offset. The detector power change due to the GW is approximately:</p>
+    <div class="box accent">
+      <div class="eq">$$\Delta P \approx \frac{P_0}{2}\,\delta\cdot\Delta\phi$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">With circulating power $P_0 = 100\text{–}300\,\text{kW}$ (built up inside the cavities) and $\delta\approx 10^{-2}$, $\Delta\phi\approx 10^{-8}$: $\Delta P \approx 30\text{–}150\,\text{nW}$. Modern photodiodes can detect signals this tiny against the DC background.</p>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <div class="canvas-label">LIGO Michelson interferometer — layout and signal</div>
+    <canvas id="c2" width="780" height="320"></canvas>
+  </div>
+
+  <div class="quiz-wrap" id="quiz2"></div>
+</div>
+
+<div class="section" id="sec3">
+  <div class="sec-header">
+    <div class="eyebrow">Unit 14 · Section 4</div>
+    <div class="sec-title">Bragg Diffraction</div>
+    <div class="sec-sub">Crystal planes as gratings · geometry of path difference · Bragg's law · Davisson-Germer experiment · wave-particle duality confirmed</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">💎</span> X-Rays and Crystal Lattices</div>
+    <p class="prose">X-rays were discovered by Wilhelm Röntgen in 1895, but their nature — whether they were particles or electromagnetic waves — remained contested. In 1912, Max von Laue proposed and showed experimentally that if X-rays were waves with wavelengths $\lambda \approx 0.1\text{–}10\,\text{Å}$ (where $1\,\text{Å} = 10^{-10}\,\text{m}$), then the periodic atomic spacings in a crystal lattice ($\sim 1\text{–}5\,\text{Å}$) would act as a three-dimensional diffraction grating, producing sharp diffraction peaks.</p>
+    <p class="prose">The physical mechanism is the same Huygens principle we have been using throughout the optics units. Each atom in the crystal acts as a scatterer — when an X-ray hits an atom, the atomic electrons re-radiate (scatter) a wavelet in all directions. The wavelet sources are arranged on the crystal lattice with exact periodicity. Just as a ruled diffraction grating produces sharp maxima because the periodic line spacing leads to constructive interference at specific angles, the 3D crystal lattice produces sharp diffraction spots (called Bragg peaks) when the geometry of the crystal planes leads to constructive interference between wavelets scattered from adjacent planes.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📐</span> Bragg's Law: Path Difference Geometry</div>
+    <p class="prose">William Lawrence Bragg (working with his father William Henry Bragg in 1913) developed the simplest and most useful way to think about X-ray diffraction from crystals. Choose a family of parallel atomic planes — any set of lattice planes with a well-defined interplanar spacing $d$. An X-ray beam hits these planes at a <strong>glancing angle</strong> $\alpha$ (measured from the surface of the plane, not from the normal). Rays reflecting from adjacent planes travel different path lengths.</p>
+    <div class="box">
+      <p style="font-weight:600;font-size:.9rem;margin-bottom:.4rem">Path difference between rays reflected from adjacent planes:</p>
+      <p style="font-size:.88rem;color:var(--text2);margin-bottom:.4rem">A ray reflecting off the lower plane travels an extra path of $2d\sin\alpha$ compared to a ray reflecting off the upper plane. (Draw the geometry: the extra path forms two right triangles with hypotenuse $d$, and each leg of the path contributes $d\sin\alpha$.)</p>
+      <div class="eq">$$\text{Path difference} = 2d\sin\alpha$$</div>
+    </div>
+    <p>Constructive interference occurs when this path difference equals an integer number of wavelengths:</p>
+    <div class="box accent">
+      <div class="eq">$$\boxed{n\lambda = 2d\sin\alpha}, \qquad n = 1, 2, 3, \ldots$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">This is <strong>Bragg's law</strong>. Here $n$ is the diffraction order, $d$ is the plane spacing, and $\alpha$ is the glancing angle. The total scattered angle (between incident and outgoing beam) is $\phi = 2\alpha$. Bragg's law can equivalently be written $n\lambda = D\sin\phi$ where $D$ is the lattice spacing and $\phi$ is the total scatter angle.</p>
+    </div>
+    <p class="prose">Bragg diffraction is used practically to both determine crystal structures (X-ray crystallography — how DNA's double helix was discovered in 1953) and to measure X-ray wavelengths (using a known crystal as a "ruler"). Because the lattice spacing $d$ is fixed by the crystal, only specific wavelengths and angles satisfy Bragg's law — the peaks are extremely sharp, making precise measurements possible.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚡</span> Davisson-Germer: Electrons Diffract</div>
+    <p class="prose">In 1923, Louis de Broglie proposed that matter has wave properties — that a particle with momentum $p$ has an associated wavelength $\lambda = h/p$. This was a theoretical guess based on symmetry with Einstein's photon (a wave with particle properties). For most objects at human scales, $h/p$ is so absurdly small that wave effects are unobservable. But for electrons — which have tiny mass and can be given modest kinetic energies in the eV range — the de Broglie wavelength falls in the Ångstrom range, comparable to atomic spacings. If electrons truly have wave properties, they should Bragg-diffract from crystal lattices, just like X-rays.</p>
+    <p class="prose">The experimental confirmation came by accident. Clinton Davisson and Lester Germer at Bell Labs in 1927 were studying how 54 eV electrons scatter off a nickel surface. During an accident, their nickel target was inadvertently annealed (heated and slowly cooled), converting the polycrystalline surface into large single-crystal regions. They then observed a sharp peak in the scattered electron intensity at a total scattering angle of $\phi = 50°$. Let's check whether de Broglie explains this.</p>
+    <div class="box blue">
+      <p style="font-weight:600;margin-bottom:.5rem">de Broglie prediction for 54 eV electrons:</p>
+      <div class="eq">$$p = \sqrt{2mE} = \sqrt{2\times9.1\times10^{-31}\times54\times1.6\times10^{-19}} \approx 3.97\times10^{-24}\,\text{kg·m/s}$$</div>
+      <div class="eq">$$\lambda_\text{dB} = \frac{h}{p} = \frac{6.6\times10^{-34}}{3.97\times10^{-24}} \approx 1.66\,\text{Å}$$</div>
+    </div>
+    <div class="box blue">
+      <p style="font-weight:600;margin-bottom:.5rem">Bragg's law for nickel ($D = 2.15\,\text{Å}$, peak at $\phi = 50°$, $n = 1$):</p>
+      <div class="eq">$$\lambda = D\sin\phi = 2.15\times\sin(50°) = 2.15\times0.766 \approx 1.65\,\text{Å} \;\checkmark$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">The agreement between the de Broglie prediction (1.66 Å) and the Bragg measurement (1.65 Å) is essentially exact. Electrons have wavelengths. Wave-particle duality is real. Davisson received the Nobel Prize in Physics in 1937.</p>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <div class="canvas-label">Bragg diffraction — crystal planes, geometry, and path difference</div>
+    <canvas id="c3" width="780" height="280"></canvas>
+  </div>
+  <div class="ctrl-row">
+    <label>Glancing angle $\alpha$ (°)
+      <input type="range" id="braggAlpha" min="10" max="80" step="1" value="30">
+      <span id="braggAlphaV">30°</span>
+    </label>
+  </div>
+
+  <div class="quiz-wrap" id="quiz3"></div>
+</div>
+
+<div class="section" id="sec4">
+  <div class="sec-header">
+    <div class="eyebrow">Unit 14 · Section 5</div>
+    <div class="sec-title">The de Broglie Wavelength</div>
+    <div class="sec-sub">Matter waves · $\lambda = h/p$ · $\lambda = h/\sqrt{2mE}$ · why quantum effects are invisible at human scales · electron microscopy</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">〜</span> From Light Waves to Matter Waves</div>
+    <p class="prose">In 1905, Einstein explained the photoelectric effect by postulating that light — long known to be a wave — comes in discrete quanta (photons) each carrying energy $E = h\nu$ and momentum $p = h/\lambda$. This was the first clear demonstration of wave-particle duality for light. In 1924, the French physicist Louis de Broglie completed the symmetry: if waves can have particle properties (photons), then particles should have wave properties. He postulated the <strong>de Broglie wavelength</strong> for any particle with momentum $p$:</p>
+    <div class="box accent">
+      <div class="eq">$$\lambda_\text{dB} = \frac{h}{p} = \frac{h}{mv}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">Here $h = 6.626\times10^{-34}\,\text{J·s}$ is Planck's constant, $p = mv$ is the (non-relativistic) momentum, $m$ is the rest mass, and $v$ is the speed. This is the wavelength of the "matter wave" associated with the particle — the wave whose interference pattern we observe in diffraction experiments like Davisson-Germer.</p>
+    </div>
+    <p class="prose">For a particle with kinetic energy $E_k = p^2/(2m)$, the momentum is $p = \sqrt{2mE_k}$, giving:</p>
+    <div class="box">
+      <div class="eq">$$\lambda_\text{dB} = \frac{h}{\sqrt{2mE_k}}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">This form is especially useful when the particle was accelerated through a potential difference $V$ (so $E_k = eV$ for electrons): $\lambda = h/\sqrt{2meV}$.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔬</span> Scale: Why Quantum Effects Are Invisible at Human Scales</div>
+    <p class="prose">The reason quantum wave phenomena are invisible in everyday life is Planck's constant: $h = 6.6\times10^{-34}\,\text{J·s}$ is an extraordinarily small number. For macroscopic objects moving at human speeds, the resulting wavelength is so fantastically small that no conceivable diffraction grating could produce an observable interference pattern.</p>
+    <div class="box amber">
+      <p style="font-weight:600;margin-bottom:.4rem">A 1 kg ball moving at 1 m/s:</p>
+      <div class="eq">$$\lambda = \frac{h}{p} = \frac{6.6\times10^{-34}}{1\times1} = 6.6\times10^{-34}\,\text{m}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">This is $10^{18}$ times smaller than the diameter of a proton. No diffraction is possible. Classical mechanics is an excellent description at these scales.</p>
+    </div>
+    <div class="box blue">
+      <p style="font-weight:600;margin-bottom:.4rem">100 eV electron (typical in electron microscopy):</p>
+      <div class="eq">$$p = \sqrt{2\times9.1\times10^{-31}\times100\times1.6\times10^{-19}} \approx 5.4\times10^{-24}\,\text{kg·m/s}$$</div>
+      <div class="eq">$$\lambda = \frac{6.6\times10^{-34}}{5.4\times10^{-24}} \approx 1.22\,\text{Å} = 0.122\,\text{nm}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">This is comparable to atomic bond lengths ($\sim 1\text{–}3\,\text{Å}$), which is why 100 eV electrons can diffract off crystals and why electron microscopes can resolve individual atoms.</p>
+    </div>
+    <table class="tbl">
+      <tr><th>Particle / Object</th><th>Energy or speed</th><th>$\lambda_\text{dB}$</th><th>Observable?</th></tr>
+      <tr><td>1 kg ball</td><td>$v = 1$ m/s</td><td>$6.6\times10^{-34}$ m</td><td>No</td></tr>
+      <tr><td>Nitrogen molecule (air)</td><td>$k_BT$ at 300 K</td><td>$\sim 0.17$ Å</td><td>Barely — neutron scattering</td></tr>
+      <tr><td>Electron</td><td>54 eV</td><td>$1.65$ Å</td><td>Yes — Davisson-Germer</td></tr>
+      <tr><td>Electron</td><td>100 eV</td><td>$1.22$ Å</td><td>Yes — electron microscopy</td></tr>
+      <tr><td>Electron (TEM)</td><td>100 keV</td><td>$0.0037$ Å</td><td>Yes — sub-Å imaging</td></tr>
+    </table>
+    <p class="prose">This table illustrates the central point: quantum wave behavior becomes relevant when $\lambda_\text{dB}$ is comparable to the length scale of the phenomenon of interest. For crystallography and microscopy, the relevant scale is atomic spacings ($\sim 1\,\text{Å}$), achievable with electrons accelerated through tens to hundreds of volts. Electron microscopes routinely achieve atomic resolution ($\sim 1\,\text{Å}$), compared with the diffraction limit of visible-light microscopes ($\sim 2000\,\text{Å} = 200\,\text{nm}$).</p>
+  </div>
+
+  <div class="canvas-wrap">
+    <div class="canvas-label">de Broglie wavelength vs. kinetic energy (electron)</div>
+    <canvas id="c4" width="780" height="260"></canvas>
+  </div>
+  <div class="ctrl-row">
+    <label>Kinetic energy (eV)
+      <input type="range" id="deBE" min="1" max="500" step="1" value="54">
+      <span id="deBEV">54 eV</span>
+    </label>
+  </div>
+
+  <div class="quiz-wrap" id="quiz4"></div>
+</div>
+
+<div class="section" id="sec5">
+  <div class="sec-header">
+    <div class="eyebrow">Unit 14 · Section 6</div>
+    <div class="sec-title">The Schrödinger Equation</div>
+    <div class="sec-sub">Dispersion relation for matter waves · why $\psi$ must be complex · Born interpretation · $|\psi|^2$ as probability density · quantum double-slit</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">∂</span> Finding the Wave Equation for Matter</div>
+    <p class="prose">de Broglie told us that matter has wave properties and gave us the wavelength $\lambda = h/p$. But he could not say what kind of wave equation governed these matter waves. The classical EM wave equation $\partial^2 E/\partial x^2 = (1/c^2)\partial^2 E/\partial t^2$ was derived from Maxwell's equations and uses the photon dispersion relation $E = pc$ (energy linear in momentum). For a non-relativistic particle, the dispersion relation is different: $E = p^2/(2m)$, a parabola. Erwin Schrödinger, in a remarkable series of papers in 1926, found the wave equation whose plane wave solutions obey this relation.</p>
+    <p class="prose">The connection works through the de Broglie–Einstein relations. For a photon: $p = \hbar k$ and $E = \hbar\omega$ where $\hbar = h/(2\pi)$ is the <strong>reduced Planck's constant</strong> (pronounced "h-bar"), $k = 2\pi/\lambda$ is the wavenumber, and $\omega = 2\pi\nu$ is the angular frequency. Schrödinger assumed these same relations hold for matter waves: a particle with momentum $p = \hbar k$ and energy $E = \hbar\omega$ is described by a plane wave $\psi = \psi_0 e^{i(kx-\omega t)}$. The matter dispersion relation $E = p^2/(2m)$ then becomes:</p>
+    <div class="box">
+      <div class="eq">$$\hbar\omega = \frac{\hbar^2 k^2}{2m}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.3rem">This is the matter-wave dispersion relation. It is quadratic in $k$ (unlike the linear EM relation $\omega = ck$), which is why matter waves are dispersive — different wavelengths travel at different speeds — while EM waves in vacuum are not.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">i</span> Why $\psi$ Must Be Complex</div>
+    <p class="prose">This is the most important structural difference between the Schrödinger equation and the classical wave equation. The classical wave equation has two time derivatives: $\partial^2/\partial t^2$. Operating on $e^{i(kx-\omega t)}$ gives $-\omega^2 e^{i(kx-\omega t)}$. But to get $\hbar\omega$ rather than $\hbar^2\omega^2/2m$, we need only <em>one</em> time derivative. One time derivative gives $\partial/\partial t\,e^{i(kx-\omega t)} = -i\omega\, e^{i(kx-\omega t)}$. So the matter dispersion relation $\hbar\omega = \hbar^2 k^2/(2m)$ can be assembled from differential operators as:</p>
+    <div class="box">
+      <div class="eq">$$-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} = i\hbar\frac{\partial\psi}{\partial t}$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">This is the <strong>free-particle Schrödinger equation</strong> in one dimension. The left side gives $+\hbar^2 k^2/(2m)\,\psi$. The right side gives $\hbar\omega\,\psi$. Setting them equal reproduces the dispersion relation $\hbar\omega = \hbar^2 k^2/(2m) = E$, confirming $\psi = e^{i(kx-\omega t)}$ is a valid solution.</p>
+    </div>
+    <p class="prose">The presence of $i$ (the imaginary unit) on the right side has a profound consequence: any real-valued function $\psi$ cannot satisfy this equation, because the right side of a real $\psi$ would be real, but $i\hbar\,\partial\psi/\partial t$ applied to a real function produces an imaginary quantity (since $\partial\sin(kx-\omega t)/\partial t = -\omega\cos(kx-\omega t)$, and multiplying by $i$ gives $-i\omega\cos(\ldots)$ which is imaginary). Therefore $\sin(kx-\omega t)$ and $\cos(kx-\omega t)$ are <em>not</em> solutions. Only the complex exponential $\psi = \psi_0 e^{i(kx-\omega t)}$ works.</p>
+    <div class="box rose">
+      <p style="font-weight:600;margin-bottom:.3rem">Critical point: $\sin(kx-\omega t)$ is NOT a valid solution to the Schrödinger equation.</p>
+      <p style="font-size:.88rem;color:var(--text2)">The Schrödinger equation has $i$ on the right side, requiring $\psi$ to be complex. This is not a mathematical trick — it reflects the fact that the quantum wavefunction $\psi$ is not a directly measurable physical field (unlike E and B for EM waves). It is a <em>probability amplitude</em>.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">|ψ|²</span> The Born Interpretation</div>
+    <p class="prose">If $\psi$ is not a measurable field, what does it represent? Max Born (Nobel Prize 1954) provided the interpretation that became the foundation of quantum mechanics. The wavefunction $\psi(x, t)$ is a <strong>probability amplitude</strong>. The physically meaningful quantity is its squared modulus:</p>
+    <div class="box accent">
+      <div class="eq">$$P(x, t)\,dx = |\psi(x, t)|^2\,dx = \psi^*(x,t)\,\psi(x,t)\,dx$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">$|\psi(x,t)|^2$ is the <strong>probability density</strong>: the probability of finding the particle between $x$ and $x + dx$ at time $t$. The wavefunction must be normalized: $\int_{-\infty}^{\infty}|\psi|^2\,dx = 1$ (the particle has to be somewhere). This is the direct analog of intensity for photons: $I \propto |E|^2$, which is proportional to the photon number density.</p>
+    </div>
+    <p class="prose">For the plane wave $\psi = \psi_0 e^{i(kx-\omega t)}$, we have $|\psi|^2 = |\psi_0|^2$ — constant everywhere. This represents a particle with a definite momentum $p = \hbar k$ but completely uncertain position (the probability density is uniform over all space). This is the quantum-mechanical expression of the Heisenberg uncertainty principle: a particle with definite momentum has indefinite position.</p>
+    <p class="prose">The Schrödinger equation provides a form of <strong>quantum determinism</strong>: given the wavefunction $\psi(x, 0)$ at $t = 0$, the equation uniquely determines $\psi(x, t)$ for all future times, just as Newton's $\vec{F} = m\vec{a}$ determines $x(t)$ from initial conditions in classical mechanics. What is lost is determinism of individual outcomes: each measurement of position yields a definite result drawn from the probability distribution $|\psi|^2$, but we cannot predict which outcome will occur for a single event — only the statistical distribution over many events.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚫</span> The Quantum Double-Slit Experiment</div>
+    <p class="prose">The most dramatic illustration of quantum wave-particle duality is the electron double-slit experiment. Shoot electrons one at a time through a double slit. Each electron is detected at a single, definite spot on the detector screen — it makes a single bright dot, clearly behaving like a particle. But over thousands of trials, the dots accumulate into the pattern:</p>
+    <div class="box blue">
+      <div class="eq">$$P(\theta) = |\psi(\theta)|^2 \propto \cos^2\!\left(\frac{kd\sin\theta}{2}\right)$$</div>
+      <p style="font-size:.85rem;color:var(--text2);margin-top:.4rem">This is the two-slit interference pattern — but built up one dot at a time, from individual particle detections. The interference is not between two different electrons; it is a single electron interfering with itself. Each electron passes through both slits simultaneously as a wave, but is detected at one spot as a particle.</p>
+    </div>
+    <p class="prose">If you put a detector at one slit to determine which slit the electron went through, the interference pattern disappears — you get two lumps, one behind each slit, the classical pattern. The act of measuring which-path information destroys the interference. This is not a practical limitation but a fundamental feature of quantum mechanics: the wavefunction represents a superposition of possibilities, and measurement collapses it to a definite outcome.</p>
+  </div>
+
+  <div class="canvas-wrap">
+    <div class="canvas-label">Quantum double-slit — electron by electron buildup</div>
+    <canvas id="c5" width="780" height="300"></canvas>
+  </div>
+  <div class="ctrl-row">
+    <label>Number of electrons detected
+      <input type="range" id="qdsN" min="10" max="2000" step="10" value="200">
+      <span id="qdsNV">200</span>
+    </label>
+  </div>
+
+  <div class="quiz-wrap" id="quiz5"></div>
+</div>
+
+<div class="section" id="sec6">
+  <div class="sec-header">
+    <div class="eyebrow">Unit 14 · Section 7</div>
+    <div class="sec-title">Practice Problems</div>
+    <div class="sec-sub">Single-slit · Rayleigh criterion · de Broglie wavelength · Schrödinger equation · LIGO</div>
+  </div>
+  <p class="prose" style="margin-bottom:1.25rem">These five problems span the full arc of Unit 14 — from diffraction geometry through resolution limits and interferometry to the quantum threshold. Work through each before checking.</p>
+  <div class="quiz-wrap" id="quiz6"></div>
+</div>
+
+</div></div>
+
+<script>
+let raf0,raf1,raf2,raf3,raf4,raf5;
+let qdsElectrons=[];
+let qdsRng=null;
+
+function drawArrow(ctx,x1,y1,x2,y2,color,label,lw){
+  ctx.strokeStyle=color; ctx.lineWidth=lw||1.5;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const ang=Math.atan2(y2-y1,x2-x1);
+  const hs=7;
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-hs*Math.cos(ang-0.4),y2-hs*Math.sin(ang-0.4));
+  ctx.lineTo(x2-hs*Math.cos(ang+0.4),y2-hs*Math.sin(ang+0.4));
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill();
+  if(label){
+    ctx.fillStyle=color; ctx.font='11px JetBrains Mono,monospace';
+    const mx=(x1+x2)/2, my=(y1+y2)/2;
+    ctx.fillText(label,mx+6,my-4);
+  }
+}
+
+function initC0(){
+  const cv=document.getElementById('c0'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
+  cancelAnimationFrame(raf0);
+
+  function draw(){
+    const aLam=parseFloat(document.getElementById('slitA').value);
+    document.getElementById('slitAV').textContent=aLam.toFixed(1);
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#f4f5f9'; ctx.fillRect(0,0,W,H);
+
+    const slitX=W*0.18;
+    const screenX=W*0.48;
+    const patX=W*0.55;
+    const cy=H/2;
+    const slitHalf=30;
+
+    ctx.fillStyle='#374151'; ctx.fillRect(slitX-6,0,12,cy-slitHalf);
+    ctx.fillRect(slitX-6,cy+slitHalf,12,H-(cy+slitHalf));
+
+    ctx.strokeStyle='#c4b5fd'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(slitX+6,cy-slitHalf); ctx.lineTo(slitX+6,cy+slitHalf); ctx.stroke();
+    ctx.fillStyle='#6d28d9'; ctx.font='11px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('a',slitX+18,cy);
+
+    const nWavelets=9;
+    for(let wi=0;wi<nWavelets;wi++){
+      const wy=cy-slitHalf + (wi/(nWavelets-1))*slitHalf*2;
+      const col=wi===Math.floor(nWavelets/2)?'rgba(109,40,217,0.7)':'rgba(109,40,217,0.25)';
+      ctx.strokeStyle=col; ctx.lineWidth=1;
+      for(let ri=1;ri<=5;ri++){
+        const r=ri*14;
+        ctx.beginPath();
+        ctx.arc(slitX+6,wy,r,Math.PI*1.5,Math.PI*0.5);
+        ctx.stroke();
+      }
+    }
+
+    ctx.strokeStyle='#9ca3af'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(screenX,0); ctx.lineTo(screenX,H); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#9ca3af'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('screen',screenX,12);
+
+    const numPts=400;
+    const patH=H*0.88;
+    const patYstart=(H-patH)/2;
+
+    ctx.fillStyle='rgba(237,233,254,0.5)'; ctx.fillRect(patX,patYstart,W-patX-4,patH);
+
+    ctx.beginPath(); ctx.strokeStyle='#6d28d9'; ctx.lineWidth=2;
+    for(let pi=0;pi<=numPts;pi++){
+      const theta=(pi/numPts - 0.5)*Math.PI*0.85;
+      const beta=Math.PI*aLam*Math.sin(theta);
+      const sinc=Math.abs(beta)<1e-9?1:Math.sin(beta)/beta;
+      const I=sinc*sinc;
+      const xp=patX + I*(W-patX-20);
+      const yp=patYstart + (pi/numPts)*patH;
+      if(pi===0) ctx.moveTo(xp,yp); else ctx.lineTo(xp,yp);
+    }
+    ctx.stroke();
+
+    for(let m=1;m<=Math.floor(aLam);m++){
+      const thetaMin=Math.asin(m/aLam);
+      const yMin=patYstart + ((thetaMin/(Math.PI*0.85*0.5))+0.5)*0.5*numPts/numPts*patH;
+      const yMinN=patYstart + ((-thetaMin/(Math.PI*0.85*0.5))+0.5)*0.5*numPts/numPts*patH;
+      [yMin,yMinN].forEach(ym=>{
+        if(ym>patYstart && ym<patYstart+patH){
+          ctx.strokeStyle='rgba(190,18,60,0.5)'; ctx.lineWidth=1; ctx.setLineDash([3,4]);
+          ctx.beginPath(); ctx.moveTo(patX,ym); ctx.lineTo(W-4,ym); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle='#be123c'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='left';
+          ctx.fillText('m='+m,W-28,ym-2);
+        }
+      });
+    }
+
+    ctx.fillStyle='#111827'; ctx.font='bold 12px JetBrains Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('I/I₀ = sinc²(β)',patX+5,patYstart+14);
+    ctx.fillStyle='#374151'; ctx.font='10px JetBrains Mono,monospace';
+    ctx.fillText('β = πa sinθ/λ,  a/λ = '+aLam.toFixed(1),patX+5,patYstart+28);
+    ctx.fillStyle='#be123c'; ctx.font='9px JetBrains Mono,monospace';
+    ctx.fillText('— minima: a sinθ = mλ',patX+5,patYstart+patH-8);
+
+    ctx.strokeStyle='#b45309'; ctx.lineWidth=1.5; ctx.setLineDash([]);
+    const thetaLabel=0.15;
+    const screenY=cy-thetaLabel*(screenX-slitX-6)*0.6;
+    ctx.beginPath(); ctx.moveTo(slitX+6,cy); ctx.lineTo(screenX,screenY); ctx.stroke();
+    ctx.fillStyle='#b45309'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('θ',slitX+50,cy-12);
+    ctx.textAlign='left';
+  }
+
+  draw();
+  document.getElementById('slitA').addEventListener('input',draw);
+}
+
+function initC1(){
+  const cv=document.getElementById('c1'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
+  cancelAnimationFrame(raf1);
+
+  function draw(){
+    const sep=parseFloat(document.getElementById('rayTheta').value);
+    document.getElementById('rayThetaV').textContent=sep.toFixed(2);
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#f4f5f9'; ctx.fillRect(0,0,W,H);
+
+    const panelW=W*0.62;
+    const panel2X=W*0.66;
+    const pW=W*0.30;
+
+    ctx.fillStyle='rgba(237,233,254,0.3)'; ctx.fillRect(4,4,panelW-8,H-8);
+
+    const cy=H/2;
+    const cx1=panelW*0.35;
+    const cx2=cx1+sep*48;
+    const sigma=32;
+    const numPts=500;
+
+    function airy(x,cx){
+      const u=(x-cx)/sigma;
+      const val=Math.exp(-u*u*0.5);
+      return val*val;
+    }
+
+    const intensities=[];
+    let maxI=0;
+    for(let pi=0;pi<=numPts;pi++){
+      const x=pi/numPts*panelW;
+      const I=airy(x,cx1)+airy(x,cx2);
+      intensities.push(I);
+      if(I>maxI)maxI=I;
+    }
+
+    ctx.fillStyle='rgba(0,0,0,0.06)';
+    for(let pi=0;pi<=numPts;pi++){
+      const x=pi/numPts*panelW;
+      const h=(intensities[pi]/maxI)*(H*0.72);
+      ctx.fillRect(x,cy+H*0.36-h,panelW/numPts+1,h);
+    }
+
+    ctx.beginPath(); ctx.strokeStyle='#6d28d9'; ctx.lineWidth=2;
+    for(let pi=0;pi<=numPts;pi++){
+      const x=pi/numPts*panelW;
+      const I1=airy(x,cx1);
+      const y=cy-(I1/maxI)*(H*0.38);
+      if(pi===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+
+    ctx.beginPath(); ctx.strokeStyle='#059669'; ctx.lineWidth=2;
+    for(let pi=0;pi<=numPts;pi++){
+      const x=pi/numPts*panelW;
+      const I2=airy(x,cx2);
+      const y=cy-(I2/maxI)*(H*0.38);
+      if(pi===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle='#e2e4ef'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(panelW,cy); ctx.stroke();
+
+    const saddle=cy-(intensities[Math.round(((cx1+cx2)/2)/panelW*numPts)]/maxI)*(H*0.38);
+    const peak1y=cy-(airy(cx1,cx1)/maxI)*(H*0.38);
+    let resLabel,resColor;
+    if(sep>=1.22){
+      resLabel='RESOLVED';resColor='#059669';
+    } else if(sep>=0.8){
+      resLabel='JUST RESOLVED';resColor='#b45309';
+    } else {
+      resLabel='UNRESOLVED';resColor='#be123c';
+    }
+
+    ctx.fillStyle=resColor; ctx.font='bold 12px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText(resLabel,panelW/2,20);
+    ctx.fillStyle='#374151'; ctx.font='10px JetBrains Mono,monospace';
+    ctx.fillText('Δθ = '+sep.toFixed(2)+' × λ/D',panelW/2,36);
+
+    if(sep>=1.22){
+      ctx.fillStyle='#059669'; ctx.font='9px JetBrains Mono,monospace';
+      ctx.fillText('central max of one = first min of other',panelW/2,H-8);
+    }
+
+    ctx.strokeStyle='#b45309'; ctx.lineWidth=1; ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(cx1,cy+8); ctx.lineTo(cx2,cy+8); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#b45309'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('Δθ',( cx1+cx2)/2,cy+22);
+
+    ctx.fillStyle='#6d28d9'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('source 1',cx1-10,H-8);
+    ctx.fillStyle='#059669';
+    ctx.fillText('source 2',cx2-10,H-8);
+
+    ctx.fillStyle='rgba(255,255,255,0.95)'; ctx.fillRect(panel2X,10,pW,H-20);
+    ctx.strokeStyle='#e2e4ef'; ctx.lineWidth=1; ctx.strokeRect(panel2X,10,pW,H-20);
+
+    ctx.strokeStyle='#374151'; ctx.lineWidth=2;
+    const cx=panel2X+pW/2, cyr=H*0.28;
+    const R=pW*0.22;
+    ctx.beginPath(); ctx.arc(cx,cyr,R,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle='#6d28d9'; ctx.lineWidth=1.5;
+    for(let ai=-4;ai<=4;ai++){
+      ctx.beginPath();
+      ctx.moveTo(cx,cyr);
+      ctx.lineTo(cx+R*1.5*Math.cos(Math.PI/2+ai*0.18),cyr+R*1.5*Math.sin(Math.PI/2+ai*0.18));
+      ctx.stroke();
+    }
+    ctx.fillStyle='#374151'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('aperture D',cx,cyr+R+14);
+
+    ctx.fillStyle='#6d28d9'; ctx.font='bold 11px JetBrains Mono,monospace';
+    ctx.fillText('Rayleigh criterion:',cx,H*0.58);
+    ctx.font='11px JetBrains Mono,monospace';
+    ctx.fillText('θ_min = 1.22 λ/D',cx,H*0.58+18);
+
+    const rows=[
+      ['Hubble','D=2.4m','0.25 μrad'],
+      ['Reaper','D=0.3m','2.0 μrad'],
+      ['Eye','D=3mm','200 μrad'],
+    ];
+    ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='left';
+    rows.forEach((r,ri)=>{
+      const ry=H*0.68+ri*24;
+      ctx.fillStyle='#374151'; ctx.fillText(r[0]+': '+r[1],panel2X+8,ry);
+      ctx.fillStyle='#6d28d9'; ctx.fillText('→ '+r[2],panel2X+8,ry+12);
+    });
+    ctx.textAlign='left';
+  }
+
+  draw();
+  document.getElementById('rayTheta').addEventListener('input',draw);
+}
+
+function initC2(){
+  const cv=document.getElementById('c2'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
+  cancelAnimationFrame(raf2);
+
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#f4f5f9'; ctx.fillRect(0,0,W,H);
+
+  const bsX=W*0.46, bsY=H*0.54;
+  const armH=H*0.44;
+  const armW=W*0.32;
+  const laserX=W*0.08;
+  const detY=H*0.88;
+  const m1X=bsX;
+  const m1Y=bsY-armH;
+  const m2X=bsX+armW;
+  const m2Y=bsY;
+
+  ctx.fillStyle='rgba(237,233,254,0.3)'; ctx.fillRect(4,4,W-8,H-8);
+
+  function drawMirror(x,y,angle,label){
+    ctx.save(); ctx.translate(x,y); ctx.rotate(angle);
+    ctx.fillStyle='#374151'; ctx.fillRect(-22,-4,44,8);
+    ctx.strokeStyle='#6b7280'; ctx.lineWidth=1;
+    ctx.beginPath();
+    for(let si=-18;si<=18;si+=6){
+      ctx.moveTo(si,-4); ctx.lineTo(si-5,4);
+    }
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle='#374151'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText(label,x,y+(angle===0?-12:16));
+  }
+
+  drawMirror(m1X,m1Y,0,'M₁');
+  drawMirror(m2X,m2Y,Math.PI/2,'M₂');
+
+  ctx.fillStyle='rgba(180,180,200,0.35)'; ctx.fillRect(bsX-5,bsY-5,10,10);
+  ctx.save(); ctx.translate(bsX,bsY);
+  ctx.strokeStyle='#374151'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(-16,-16); ctx.lineTo(16,16); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle='#374151'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='left';
+  ctx.fillText('beam',bsX+10,bsY-4);
+  ctx.fillText('splitter',bsX+10,bsY+10);
+
+  const fpOff=18;
+  function fpMirror(x,y,horiz){
+    ctx.strokeStyle='#6d28d9'; ctx.lineWidth=2;
+    if(horiz){
+      ctx.beginPath(); ctx.moveTo(x-10,y-fpOff); ctx.lineTo(x+10,y-fpOff); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x-10,y+fpOff/2); ctx.lineTo(x+10,y+fpOff/2); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.moveTo(x-fpOff,y-10); ctx.lineTo(x-fpOff,y+10); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x+fpOff/2,y-10); ctx.lineTo(x+fpOff/2,y+10); ctx.stroke();
+    }
+  }
+
+  const fpVy=(m1Y+bsY)/2;
+  fpMirror(bsX,fpVy,true);
+  const fpHx=(m2X+bsX)/2;
+  fpMirror(fpHx,bsY,false);
+
+  ctx.fillStyle='rgba(109,40,217,0.7)'; ctx.lineWidth=2;
+  ctx.strokeStyle='rgba(109,40,217,0.7)';
+  ctx.beginPath(); ctx.moveTo(laserX,bsY); ctx.lineTo(bsX-5,bsY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bsX,bsY-5); ctx.lineTo(bsX,m1Y+4); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bsX+5,bsY); ctx.lineTo(m2X-4,bsY); ctx.stroke();
+  ctx.strokeStyle='rgba(109,40,217,0.4)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(bsX,bsY+5); ctx.lineTo(bsX,detY); ctx.stroke();
+
+  ctx.fillStyle='#111827';
+  ctx.beginPath(); ctx.rect(laserX-24,bsY-12,24,24); ctx.fillStyle='#374151'; ctx.fill();
+  ctx.strokeStyle='#6d28d9'; ctx.lineWidth=1; ctx.strokeRect(laserX-24,bsY-12,24,24);
+  ctx.fillStyle='#f4f5f9'; ctx.font='bold 9px JetBrains Mono,monospace'; ctx.textAlign='center';
+  ctx.fillText('LASER',laserX-12,bsY+4);
+
+  ctx.fillStyle='#047857';
+  ctx.beginPath(); ctx.rect(bsX-12,detY,24,18); ctx.fillStyle='#047857'; ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='8px JetBrains Mono,monospace'; ctx.textAlign='center';
+  ctx.fillText('DET',bsX,detY+12);
+  ctx.fillStyle='#047857'; ctx.font='9px JetBrains Mono,monospace';
+  ctx.fillText('dark port',bsX,detY+30);
+
+  ctx.strokeStyle='#b45309'; ctx.lineWidth=1; ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(bsX,bsY); ctx.lineTo(bsX,m1Y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bsX,bsY); ctx.lineTo(m2X,bsY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#b45309'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='center';
+  ctx.fillText('L_y',bsX-14,(bsY+m1Y)/2);
+  ctx.fillText('L_x',(bsX+m2X)/2,bsY+14);
+
+  ctx.fillStyle='#be123c'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='left';
+  ctx.fillText('ΔL = hL = 4×10⁻¹⁸ m',W*0.05,H-10);
+  ctx.fillStyle='#374151'; ctx.font='9px JetBrains Mono,monospace';
+  ctx.fillText('GW150914: h ≈ 10⁻²¹',W*0.05,H-22);
+
+  ctx.fillStyle='#6d28d9'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='right';
+  ctx.fillText('Fabry-Perot cavities (N≈300 bounces)',W-10,m1Y-8);
+  ctx.fillText('each arm → phase ×300',W-10,m1Y+4);
+
+  ctx.fillStyle='#111827'; ctx.font='bold 11px JetBrains Mono,monospace'; ctx.textAlign='center';
+  ctx.fillText('Equal arms → dark port  |  GW stretches L_x, compresses L_y',W/2,14);
+  ctx.textAlign='left';
+}
+
+function initC3(){
+  const cv=document.getElementById('c3'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
+  cancelAnimationFrame(raf3);
+
+  function draw(){
+    const alpha_deg=parseFloat(document.getElementById('braggAlpha').value);
+    document.getElementById('braggAlphaV').textContent=alpha_deg.toFixed(0)+'°';
+    const alpha=alpha_deg*Math.PI/180;
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#f4f5f9'; ctx.fillRect(0,0,W,H);
+
+    const nRows=5;
+    const nCols=14;
+    const dx=42, dy=36;
+    const originX=W*0.12, originY=H*0.22;
+
+    for(let ri=0;ri<nRows;ri++){
+      for(let ci=0;ci<nCols;ci++){
+        const x=originX+ci*dx;
+        const y=originY+ri*dy;
+        ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
+        const shade=ri===1?'#6d28d9':ri===2?'#047857':'#9ca3af';
+        ctx.fillStyle=shade; ctx.fill();
+      }
+    }
+
+    const planeRow1=1, planeRow2=2;
+    const py1=originY+planeRow1*dy;
+    const py2=originY+planeRow2*dy;
+
+    ctx.strokeStyle='rgba(109,40,217,0.3)'; ctx.lineWidth=1; ctx.setLineDash([6,5]);
+    ctx.beginPath(); ctx.moveTo(originX-20,py1); ctx.lineTo(originX+nCols*dx,py1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(originX-20,py2); ctx.lineTo(originX+nCols*dx,py2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle='#b45309'; ctx.lineWidth=1; ctx.setLineDash([2,4]);
+    const midX=(originX+3*dx+originX+7*dx)/2;
+    ctx.beginPath(); ctx.moveTo(midX,py1); ctx.lineTo(midX,py2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#b45309'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('d',midX+4,(py1+py2)/2+3);
+
+    const hitX=originX+5*dx;
+    const hitY=py1;
+    const rayLen=90;
+
+    const ix=hitX-rayLen*Math.cos(alpha), iy=hitY-rayLen*Math.sin(alpha);
+    drawArrow(ctx,ix,iy,hitX,hitY,'#6d28d9','',2);
+    const ox=hitX+rayLen*Math.cos(alpha), oy=hitY-rayLen*Math.sin(alpha);
+    drawArrow(ctx,hitX,hitY,ox,oy,'#6d28d9','',2);
+
+    const hit2X=originX+8*dx, hit2Y=py2;
+    const i2x=hit2X-rayLen*Math.cos(alpha), i2y=hit2Y-rayLen*Math.sin(alpha);
+    drawArrow(ctx,i2x,i2y,hit2X,hit2Y,'#047857','',2);
+    const o2x=hit2X+rayLen*Math.cos(alpha), o2y=hit2Y-rayLen*Math.sin(alpha);
+    drawArrow(ctx,hit2X,hit2Y,o2x,o2y,'#047857','',2);
+
+    ctx.strokeStyle='rgba(0,0,0,0.12)'; ctx.lineWidth=1; ctx.setLineDash([2,3]);
+    ctx.beginPath(); ctx.moveTo(ix,hit2Y); ctx.lineTo(hit2X+rayLen*Math.cos(alpha),hit2Y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const pathDiff=(2*dy*Math.sin(alpha)).toFixed(1);
+    const braggLambda=(2*dy*Math.sin(alpha)/dy*2.15).toFixed(2);
+
+    ctx.fillStyle='#374151'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('path diff = 2d sinα = '+pathDiff+' (rel units)',originX,H*0.62);
+    ctx.fillStyle='#6d28d9'; ctx.font='11px JetBrains Mono,monospace';
+    ctx.fillText('Bragg: nλ = 2d sinα',originX,H*0.62+18);
+    ctx.fillText('α = '+alpha_deg.toFixed(0)+'°,  φ = 2α = '+( 2*alpha_deg).toFixed(0)+'°',originX,H*0.62+34);
+
+    const arcR=30;
+    ctx.strokeStyle='#b45309'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(hitX,hitY,arcR,Math.PI-alpha,-alpha); ctx.stroke();
+    ctx.fillStyle='#b45309'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('α',hitX-arcR-6,hitY+4);
+
+    ctx.fillStyle='#6d28d9'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('plane 1',originX-16,py1+10);
+    ctx.fillStyle='#047857';
+    ctx.fillText('plane 2',originX-16,py2+10);
+
+    ctx.fillStyle='#111827'; ctx.font='bold 10px JetBrains Mono,monospace'; ctx.textAlign='right';
+    ctx.fillText('Davisson-Germer: 54 eV e⁻, φ=50°, D=2.15Å → λ=1.65Å',W-10,H-10);
+    ctx.textAlign='left';
+  }
+
+  draw();
+  document.getElementById('braggAlpha').addEventListener('input',draw);
+}
+
+function initC4(){
+  const cv=document.getElementById('c4'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
+  cancelAnimationFrame(raf4);
+
+  const h=6.626e-34, me=9.109e-31, eV=1.602e-19;
+
+  function draw(){
+    const E_eV=parseFloat(document.getElementById('deBE').value);
+    document.getElementById('deBEV').textContent=E_eV.toFixed(0)+' eV';
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#f4f5f9'; ctx.fillRect(0,0,W,H);
+
+    const plotX=50, plotY=20, plotW=W*0.56, plotH=H-50;
+    ctx.fillStyle='rgba(237,233,254,0.3)'; ctx.fillRect(plotX,plotY,plotW,plotH);
+
+    const Emin=1, Emax=500;
+    const lambdaAtE=(E)=>{
+      const p=Math.sqrt(2*me*E*eV);
+      return h/p*1e10;
+    };
+    const lMin=lambdaAtE(Emax), lMax=lambdaAtE(Emin);
+
+    ctx.beginPath(); ctx.strokeStyle='#6d28d9'; ctx.lineWidth=2.5;
+    for(let pi=0;pi<=200;pi++){
+      const E=Emin+Math.pow(pi/200,2)*(Emax-Emin);
+      const lam=lambdaAtE(E);
+      const xp=plotX+((E-Emin)/(Emax-Emin))*plotW;
+      const yp=plotY+plotH-(( lam-lMin)/(lMax-lMin))*plotH;
+      if(pi===0) ctx.moveTo(xp,yp); else ctx.lineTo(xp,yp);
+    }
+    ctx.stroke();
+
+    const xCur=plotX+((E_eV-Emin)/(Emax-Emin))*plotW;
+    const lamCur=lambdaAtE(E_eV);
+    const yCur=plotY+plotH-((lamCur-lMin)/(lMax-lMin))*plotH;
+
+    ctx.strokeStyle='#be123c'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(xCur,plotY+plotH); ctx.lineTo(xCur,yCur); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(plotX,yCur); ctx.lineTo(xCur,yCur); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(xCur,yCur,5,0,Math.PI*2);
+    ctx.fillStyle='#be123c'; ctx.fill();
+
+    ctx.fillStyle='#374151'; ctx.font='10px JetBrains Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('0 eV',plotX,plotY+plotH+14);
+    ctx.fillText('500 eV',plotX+plotW-30,plotY+plotH+14);
+    ctx.fillText('E_k (eV)',plotX+plotW/2-20,plotY+plotH+14);
+
+    ctx.save(); ctx.translate(plotX-12,(plotY+plotY+plotH)/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillText('λ_dB (Å)',0,0);
+    ctx.restore();
+
+    ctx.fillStyle='rgba(4,120,87,0.15)'; ctx.fillRect(plotX,yCur-2,xCur-plotX,4);
+    ctx.fillStyle='#047857'; ctx.font='11px JetBrains Mono,monospace';
+    ctx.fillText(lamCur.toFixed(2)+' Å',plotX+4,yCur-6);
+
+    const atomicScale_y=plotY+plotH-((3.0-lMin)/(lMax-lMin))*plotH;
+    ctx.strokeStyle='rgba(4,120,87,0.4)'; ctx.lineWidth=1; ctx.setLineDash([6,4]);
+    ctx.beginPath(); ctx.moveTo(plotX,atomicScale_y); ctx.lineTo(plotX+plotW,atomicScale_y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#047857'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='right';
+    ctx.fillText('atomic spacing ~1-3 Å',plotX+plotW-2,atomicScale_y-4);
+
+    const infoX=W*0.62, infoY=plotY+10, infoW=W*0.34;
+    ctx.fillStyle='rgba(255,255,255,0.96)'; ctx.fillRect(infoX,infoY,infoW,H-30);
+    ctx.strokeStyle='#e2e4ef'; ctx.lineWidth=1; ctx.strokeRect(infoX,infoY,infoW,H-30);
+
+    ctx.fillStyle='#111827'; ctx.font='bold 12px Outfit'; ctx.textAlign='center';
+    ctx.fillText('λ_dB = h/√(2mE)',infoX+infoW/2,infoY+20);
+    ctx.font='bold 22px Crimson Pro,serif'; ctx.fillStyle='#6d28d9';
+    ctx.fillText(lamCur.toFixed(3)+' Å',infoX+infoW/2,infoY+52);
+    ctx.font='11px JetBrains Mono,monospace'; ctx.fillStyle='#374151';
+    ctx.fillText('E = '+E_eV.toFixed(0)+' eV',infoX+infoW/2,infoY+72);
+
+    const p_val=Math.sqrt(2*me*E_eV*eV);
+    ctx.fillText('p = '+p_val.toExponential(2)+' kg·m/s',infoX+infoW/2,infoY+90);
+
+    const comparisons=[
+      {label:'atom bond',val:1.5,color:'#047857'},
+      {label:'X-ray (CuKα)',val:1.54,color:'#6d28d9'},
+      {label:'proton dia',val:0.0017,color:'#be123c'},
+    ];
+    ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='left';
+    comparisons.forEach((c,ci)=>{
+      const cy2=infoY+115+ci*22;
+      ctx.fillStyle=c.color;
+      ctx.fillText(c.label+': '+c.val+' Å',infoX+8,cy2);
+      const match=Math.abs(lamCur-c.val)<c.val*0.3;
+      if(match){ ctx.fillText('← comparable!',infoX+infoW*0.5,cy2); }
+    });
+
+    ctx.fillStyle='#9ca3af'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('Electron microscope: ~100 keV → 0.004 Å',infoX+infoW/2,infoY+infoW+20);
+    ctx.fillText('vs optical: ~5000 Å limit',infoX+infoW/2,infoY+infoW+34);
+    ctx.textAlign='left';
+  }
+
+  draw();
+  document.getElementById('deBE').addEventListener('input',draw);
+}
+
+function initC5(){
+  const cv=document.getElementById('c5'); if(!cv)return;
+  const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
+  cancelAnimationFrame(raf5);
+
+  const seededRand=(seed)=>{
+    let s=seed;
+    return ()=>{s=(s*16807+0)%2147483647; return(s-1)/2147483646;};
+  };
+  const rng=seededRand(42);
+  const maxElectrons=2000;
+  const allDots=[];
+
+  const screenX=W*0.62;
+  const slitCY=H*0.5;
+  const slitSep=22;
+  const slitX=W*0.30;
+
+  for(let i=0;i<maxElectrons;i++){
+    const u1=rng(), u2=rng();
+    const raw=Math.sqrt(-2*Math.log(u1+1e-9))*Math.cos(2*Math.PI*u2);
+    const envelope=Math.pow(Math.cos(Math.PI*2.5*raw/2.0),2);
+    const prob_cos=Math.pow(Math.cos(Math.PI*5.5*raw),2);
+    const r2=rng();
+    const accept=r2<envelope*prob_cos*0.98+0.02*(Math.exp(-raw*raw*0.5));
+    const y_raw=raw*55+slitCY;
+    allDots.push({y:y_raw, accept});
+  }
+
+  function draw(){
+    const nShow=parseInt(document.getElementById('qdsN').value);
+    document.getElementById('qdsNV').textContent=nShow;
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#f4f5f9'; ctx.fillRect(0,0,W,H);
+
+    ctx.fillStyle='#374151'; ctx.fillRect(slitX-5,0,10,slitCY-slitSep);
+    ctx.fillRect(slitX-5,slitCY-slitSep+8,10,2*slitSep-8*2);
+    ctx.fillRect(slitX-5,slitCY+slitSep,10,H-(slitCY+slitSep));
+
+    ctx.strokeStyle='#c4b5fd'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(slitX+5,slitCY-slitSep); ctx.lineTo(slitX+5,slitCY-slitSep+8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(slitX+5,slitCY+slitSep-8); ctx.lineTo(slitX+5,slitCY+slitSep); ctx.stroke();
+
+    ctx.fillStyle='#374151'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('2 slits',slitX,H-8);
+    ctx.fillText('sep d',slitX,H-8+12);
+
+    ctx.fillStyle='#374151'; ctx.fillRect(screenX,0,8,H);
+
+    ctx.fillStyle='#9ca3af'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('screen',screenX+4,12);
+
+    const gunX=W*0.05, gunY=slitCY;
+    ctx.fillStyle='#374151'; ctx.fillRect(gunX,gunY-10,26,20);
+    ctx.fillStyle='#f4f5f9'; ctx.font='8px JetBrains Mono,monospace'; ctx.textAlign='center';
+    ctx.fillText('e⁻ gun',gunX+13,gunY+4);
+    drawArrow(ctx,gunX+26,gunY,slitX-5,gunY,'#6d28d9','',1.5);
+
+    let shown=0;
+    for(let i=0;i<allDots.length && shown<nShow;i++){
+      const d=allDots[i];
+      if(d.accept){
+        ctx.beginPath(); ctx.arc(screenX+4,d.y,1.5,0,Math.PI*2);
+        const alpha=Math.min(1,0.6+0.4*Math.random());
+        ctx.fillStyle='rgba(109,40,217,'+alpha+')'; ctx.fill();
+        shown++;
+      }
+    }
+
+    const numPts=300;
+    ctx.beginPath(); ctx.strokeStyle='rgba(190,18,60,0.6)'; ctx.lineWidth=1.5;
+    for(let pi=0;pi<=numPts;pi++){
+      const y=H*(pi/numPts);
+      const raw=(y-slitCY)/55;
+      const I=Math.pow(Math.cos(Math.PI*5.5*raw),2)*Math.pow(Math.cos(Math.PI*2.5*raw/2),2)*Math.exp(-raw*raw*0.08);
+      const xp=screenX+9+I*60;
+      if(pi===0) ctx.moveTo(xp,y); else ctx.lineTo(xp,y);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle='#be123c'; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='left';
+    ctx.fillText('|ψ|² = cos²(kd sinθ/2)',screenX+72,slitCY-60);
+    ctx.fillStyle='#374151'; ctx.font='10px JetBrains Mono,monospace';
+    ctx.fillText(nShow+' electrons detected',W*0.05,16);
+    ctx.fillStyle='#6d28d9'; ctx.font='10px JetBrains Mono,monospace';
+    const desc=nShow<50?'individual dots — looks random':nShow<300?'hint of fringes emerging':'interference pattern — |ψ|²';
+    ctx.fillText(desc,W*0.05,30);
+    ctx.fillStyle='#9ca3af'; ctx.font='9px JetBrains Mono,monospace';
+    ctx.fillText('each dot = one particle detection event',W*0.05,H-10);
+    ctx.textAlign='left';
+  }
+
+  draw();
+  document.getElementById('qdsN').addEventListener('input',draw);
+}
+
+const sections=[
+  { questions:[
+    { type:'mc',
+      text:'A slit of width $a = 0.10\\,\\text{mm}$ is illuminated with $\\lambda = 500\\,\\text{nm}$ light. At what angle (in degrees) does the first diffraction minimum occur?',
+      opts:['$\\approx 0.29°$ — from $\\sin\\theta_1 = \\lambda/a = 5\\times10^{-3}$','$\\approx 0.57°$ — first minimum is at $2\\lambda/a$','$\\approx 1.15°$ — sinc zero at $\\beta = 2\\pi$','$\\approx 0.014°$ — from $a\\sin\\theta = \\lambda/2$'],
+      ans:0,
+      hint:'First minimum: $a\\sin\\theta_1 = \\lambda$. $\\sin\\theta_1 = \\lambda/a = 500\\times10^{-9}/10^{-4} = 5\\times10^{-3}$. $\\theta_1 = \\arcsin(0.005) \\approx 0.287°$.' },
+    { type:'mc',
+      text:'A double slit has slit separation $d = 3a$ where $a$ is the slit width. Which interference order is missing from the combined diffraction-interference pattern?',
+      opts:['Every 3rd order ($m = 3, 6, 9, \\ldots$) — when $d\\sin\\theta = m\\lambda$ and $a\\sin\\theta = n\\lambda$ coincide at $d/a = m/n = 3$','Every 2nd order — at $m = 2, 4, 6, \\ldots$','No orders are ever missing','Only the first order ($m = 1$) is missing'],
+      ans:0,
+      hint:'Missing order condition: a double-slit maximum at $d\\sin\\theta = m\\lambda$ coincides with a single-slit minimum at $a\\sin\\theta = n\\lambda$. Dividing: $d/a = m/n$. With $d = 3a$: $3 = m/n$, so $m = 3n$, i.e., orders $m = 3, 6, 9,\\ldots$ are missing.' },
+    { type:'mc',
+      text:'The single-slit diffraction pattern is the squared magnitude of the Fourier transform of the aperture function. For a slit of width $a$, the aperture function is a rectangle. Its Fourier transform is:',
+      opts:['A sinc function, $\\mathrm{sinc}(a u) = \\sin(\\pi a u)/(\\pi a u)$, where $u$ is the spatial frequency','A Gaussian — wide slits give narrow Gaussians','A delta function — the slit is effectively a point source','A cosine — corresponding to the two edges of the slit'],
+      ans:0,
+      hint:'The Fourier transform of a rectangle of width $a$ centered at the origin is $a\\,\\mathrm{sinc}(au)$ where $u = \\sin\\theta/\\lambda$ is the spatial frequency. This is why the single-slit pattern is a sinc-squared function.' },
+  ]},
+  { questions:[
+    { type:'num',
+      text:'The Hubble Space Telescope has aperture $D = 2.4\\,\\text{m}$. For $\\lambda = 500\\,\\text{nm}$ light, what is the angular resolution $\\theta_\\text{min}$ in microradians ($\\mu$rad)? (Answer to 2 sig figs.)',
+      ans:0.254, tol:0.02,
+      hint:'$\\theta = 1.22\\lambda/D = 1.22\\times500\\times10^{-9}/2.4 = 1.22\\times2.083\\times10^{-7} = 2.54\\times10^{-7}\\,\\text{rad} = 0.254\\,\\mu\\text{rad}$.' },
+    { type:'num',
+      text:'Using $\\theta_\\text{min} = 1.22\\lambda/D$ with $D = 2.4\\,\\text{m}$, $\\lambda = 500\\,\\text{nm}$, and orbital distance $r = 400\\,\\text{km}$, what is the smallest resolvable feature size $\\Delta s$ in cm?',
+      ans:10.2, tol:1.0,
+      hint:'$\\Delta s = r\\theta = r\\times1.22\\lambda/D = 4\\times10^5\\times2.54\\times10^{-7} = 0.102\\,\\text{m} \\approx 10\\,\\text{cm}$.' },
+    { type:'mc',
+      text:'Two closely spaced stars are just resolved by a telescope. If the telescope aperture is doubled (keeping $\\lambda$ constant), the minimum resolvable angle:',
+      opts:['Halves — $\\theta_\\text{min} \\propto 1/D$, so doubling $D$ halves the resolution limit','Doubles — the angular resolution degrades','Is unchanged — the Rayleigh criterion is fixed by $\\lambda$','Decreases by $\\sqrt{2}$ — intensity increases as $D^2$'],
+      ans:0,
+      hint:'$\\theta_\\text{min} = 1.22\\lambda/D$. Doubling $D$ while keeping $\\lambda$ fixed: $\\theta_\\text{new} = 1.22\\lambda/(2D) = \\theta_\\text{old}/2$. The telescope can resolve sources half as far apart angularly.' },
+  ]},
+  { questions:[
+    { type:'mc',
+      text:'In a Michelson interferometer at equal arm lengths ($L_x = L_y$), the output at the detector port is:',
+      opts:['Zero — the two beams interfere destructively (dark port); all power returns to the laser','Maximum — equal arms means perfect constructive interference at the detector','Half the input — 50% goes to the detector','Oscillating randomly'],
+      ans:0,
+      hint:'Equal arms: the two paths (reflect-then-transmit vs. transmit-then-reflect) each acquire a $\\pi$ phase from one beam-splitter reflection. Working out the signs: $E_1 = -E_0/2$ and $E_2 = +E_0/2$, so $E_1 + E_2 = 0$. The detector sees no light — it is the dark port.' },
+    { type:'mc',
+      text:'LIGO detected GW150914 with strain $h \\approx 10^{-21}$ and arm length $L = 4\\,\\text{km}$. The arm length change $\\Delta L$ was:',
+      opts:['$\\sim 4\\times10^{-18}\\,\\text{m}$ — about $1/250$ the diameter of a proton','$\\sim 4\\times10^{-18}\\,\\text{m}$ — about 4 nm','$\\sim 4\\times10^{-21}\\,\\text{m}$ — exactly equal to the strain $h$','$\\sim 10^{-15}\\,\\text{m}$ — one proton diameter'],
+      ans:0,
+      hint:'$\\Delta L = hL = 10^{-21}\\times4000\\,\\text{m} = 4\\times10^{-18}\\,\\text{m}$. A proton diameter is $\\sim 10^{-15}\\,\\text{m}$, so $\\Delta L/d_\\text{proton} \\approx 4\\times10^{-18}/10^{-15} = 0.004$, i.e., about $1/250$ of a proton diameter.' },
+    { type:'mc',
+      text:'LIGO uses Fabry-Perot cavities to bounce light $N \\approx 300$ times in each arm. What is the primary benefit of this?',
+      opts:['It multiplies the effective phase shift by $N$, making each arm $N$ times longer for phase accumulation — turning $\\Delta L$ into $N\\Delta L$ effectively','It increases the laser power by $N^2$','It reduces thermal noise by averaging over many bounces','It allows a shorter physical arm length of $L/N = 13\\,\\text{m}$'],
+      ans:0,
+      hint:'Each round trip adds phase $4\\pi\\Delta L/\\lambda$. After $N$ bounces: total phase $= 4\\pi N\\Delta L/\\lambda$. This is equivalent to a single arm of length $NL$. For LIGO: $N\\times L = 300\\times4\\,\\text{km} = 1200\\,\\text{km}$ effective pathlength.' },
+  ]},
+  { questions:[
+    { type:'num',
+      text:'An X-ray beam of wavelength $\\lambda = 1.54\\,\\text{Å}$ hits a crystal with plane spacing $d = 2.05\\,\\text{Å}$. At what glancing angle $\\alpha$ (in degrees) does the first-order Bragg peak ($n=1$) occur? (Use $n\\lambda = 2d\\sin\\alpha$.)',
+      ans:22.1, tol:1.0,
+      hint:'$\\sin\\alpha = n\\lambda/(2d) = 1.54/(2\\times2.05) = 1.54/4.10 = 0.376$. $\\alpha = \\arcsin(0.376) \\approx 22.1°$.' },
+    { type:'mc',
+      text:'Davisson and Germer observed a Bragg peak at $\\phi = 50°$ for 54 eV electrons on nickel ($D = 2.15\\,\\text{Å}$). Using $\\lambda = D\\sin\\phi$, what wavelength do they infer (in Å)?',
+      opts:['$\\approx 1.65\\,\\text{Å}$ — consistent with de Broglie $\\lambda = h/\\sqrt{2mE}$','$\\approx 2.15\\,\\text{Å}$ — equal to the lattice spacing','$\\approx 0.83\\,\\text{Å}$ — half the lattice spacing','$\\approx 3.30\\,\\text{Å}$ — twice the lattice spacing'],
+      ans:0,
+      hint:'$\\lambda = D\\sin\\phi = 2.15\\times\\sin(50°) = 2.15\\times0.766 \\approx 1.648\\,\\text{Å}$. The de Broglie prediction for 54 eV: $p = \\sqrt{2\\times9.1\\times10^{-31}\\times54\\times1.6\\times10^{-19}} \\approx 3.97\\times10^{-24}$, $\\lambda = 6.6\\times10^{-34}/3.97\\times10^{-24} \\approx 1.66\\,\\text{Å}$. Agreement is excellent.' },
+    { type:'mc',
+      text:'Why can X-rays diffract from crystal lattices but visible light ($\\lambda \\sim 500\\,\\text{nm}$) cannot?',
+      opts:['Crystal plane spacings are $\\sim 1\\text{–}5\\,\\text{Å} = 0.1\\text{–}0.5\\,\\text{nm}$, thousands of times smaller than visible $\\lambda$; Bragg\'s law requires $\\lambda \\lesssim 2d$ for any solution to exist','Visible light is absorbed by crystals while X-rays penetrate','Visible light travels faster in crystals, preventing interference','The Bragg condition $n\\lambda = 2d\\sin\\alpha$ has no restriction on $\\lambda$'],
+      ans:0,
+      hint:'Bragg\'s law: $\\sin\\alpha = n\\lambda/(2d) \\leq 1$ requires $\\lambda \\leq 2d$. With $d \\sim 2\\,\\text{Å}$, this requires $\\lambda \\leq 4\\,\\text{Å} = 0.4\\,\\text{nm}$. Visible $\\lambda \\sim 500\\,\\text{nm}$ is 1250 times too large; no angle $\\alpha$ can satisfy Bragg\'s law.' },
+  ]},
+  { questions:[
+    { type:'num',
+      text:'An electron has kinetic energy $E = 100\\,\\text{eV}$. What is its de Broglie wavelength in Angstroms? (Use $h = 6.6\\times10^{-34}\\,\\text{J·s}$, $m = 9.1\\times10^{-31}\\,\\text{kg}$, $1\\,\\text{eV} = 1.6\\times10^{-19}\\,\\text{J}$. Accept answers in the range 1.2–1.25 Å.)',
+      ans:1.22, tol:0.06,
+      hint:'$p = \\sqrt{2mE} = \\sqrt{2\\times9.1\\times10^{-31}\\times100\\times1.6\\times10^{-19}} = \\sqrt{2.912\\times10^{-28}} \\approx 5.40\\times10^{-24}\\,\\text{kg·m/s}$. $\\lambda = h/p = 6.6\\times10^{-34}/5.40\\times10^{-24} \\approx 1.22\\times10^{-10}\\,\\text{m} = 1.22\\,\\text{Å}$.' },
+    { type:'mc',
+      text:'A 70 kg person runs at $v = 5\\,\\text{m/s}$. Their de Broglie wavelength is $\\lambda = h/(mv) \\approx 1.9\\times10^{-36}\\,\\text{m}$. This is:',
+      opts:['About $10^{21}$ times smaller than a proton — completely unobservable, explaining why quantum wave effects don\'t appear at human scales','About the size of an atom — just barely observable','Comparable to X-ray wavelengths — diffraction from doorways should be visible','Only 1000 times smaller than a proton — close to the quantum realm'],
+      ans:0,
+      hint:'Proton diameter $\\approx 10^{-15}\\,\\text{m}$. Ratio: $10^{-15}/1.9\\times10^{-36} \\approx 5\\times10^{20}$. The human de Broglie wavelength is about $5\\times10^{20}$ times smaller than a proton. No conceivable experiment could detect wave behavior at this scale.' },
+    { type:'mc',
+      text:'Electron microscopes can achieve $\\sim 1\\,\\text{Å}$ resolution while optical microscopes are limited to $\\sim 2000\\,\\text{Å}$. The reason is:',
+      opts:['Electrons accelerated to $\\sim 100\\,\\text{keV}$ have $\\lambda_\\text{dB} \\approx 0.004\\,\\text{Å}$, much smaller than visible $\\lambda \\approx 5000\\,\\text{Å}$; shorter $\\lambda$ gives better diffraction-limited resolution','Electrons are charged and interact more strongly with the sample','Electron lenses can be made more perfect than glass lenses','Electrons travel faster than light in the sample'],
+      ans:0,
+      hint:'Resolution is fundamentally limited by the Rayleigh criterion $\\Delta s \\propto \\lambda/D$. For 100 keV electrons: $\\lambda \\approx 0.004\\,\\text{Å}$, compared to visible light $\\lambda \\approx 5000\\,\\text{Å}$ — a factor of $\\sim 10^6$ improvement in principle. In practice, lens aberrations limit electron microscopes to $\\sim 1\\,\\text{Å}$, still far beyond optical.' },
+  ]},
+  { questions:[
+    { type:'mc',
+      text:'Is $\\psi(x,t) = \\sin(kx - \\omega t)$ a valid solution to the free-particle Schrödinger equation $-(\\hbar^2/2m)\\partial^2\\psi/\\partial x^2 = i\\hbar\\,\\partial\\psi/\\partial t$? Why not?',
+      opts:['No — $i\\hbar\\,\\partial(\\sin)/\\partial t = -i\\hbar\\omega\\cos(kx-\\omega t)$ is purely imaginary, while $-(\\hbar^2/2m)\\partial^2(\\sin)/\\partial x^2 = +\\hbar^2k^2/(2m)\\sin$ is real; a real function cannot satisfy an equation with $i$ on one side','Yes — $\\sin$ is a valid wavefunction as long as it is normalized','Yes — the real and imaginary parts satisfy the equation separately','No — only cosine functions satisfy it'],
+      ans:0,
+      hint:'Try $\\psi = \\sin(kx-\\omega t)$. Left side: $-(\\hbar^2/2m)(-k^2)\\sin = +\\frac{\\hbar^2k^2}{2m}\\sin$ (real). Right side: $i\\hbar(-\\omega\\cos) = -i\\hbar\\omega\\cos$ (imaginary). Real $\\neq$ imaginary for any $x,t$. $\\psi$ must be complex — only $e^{i(kx-\\omega t)}$ works.' },
+    { type:'mc',
+      text:'For the plane wave $\\psi = \\psi_0 e^{i(kx-\\omega t)}$, what does $|\\psi|^2$ represent physically?',
+      opts:['The probability density of finding the particle at position $x$ at time $t$ (Born interpretation)','The electric field intensity of the matter wave','The kinetic energy density at $x$','The amplitude of the physical wave that can be directly measured'],
+      ans:0,
+      hint:'Born interpretation (1926): $|\\psi(x,t)|^2 = \\psi^*\\psi$ is the probability density. For $\\psi = \\psi_0 e^{i(kx-\\omega t)}$: $|\\psi|^2 = |\\psi_0|^2$ = constant, meaning the particle has completely unknown position (uniform probability everywhere) but definite momentum $p = \\hbar k$.' },
+    { type:'mc',
+      text:'In the quantum double-slit experiment with electrons sent one at a time, what pattern builds up over thousands of shots?',
+      opts:['The two-slit interference pattern $\\propto \\cos^2(kd\\sin\\theta/2)$ — each electron interferes with itself as a wave, but is detected as a particle at a single point','Two bright bands directly behind each slit — each electron goes through one slit only','A uniform illumination — the single-electron results are random and don\'t correlate','A single-slit diffraction pattern — the electrons only go through one slit'],
+      ans:0,
+      hint:'Each individual electron lands at a definite, unpredictable spot (particle behavior). But over many shots, the density of landing spots follows $|\\psi|^2 \\propto \\cos^2(kd\\sin\\theta/2)$ — the two-slit interference pattern. The electron must have passed through both slits simultaneously as a wave. This is the wave-particle duality of matter.' },
+  ]},
+  { questions:[
+    { type:'mc',
+      text:'Q1 — Single-Slit. A slit of width $a = 0.10\\,\\text{mm}$ is illuminated with $\\lambda = 500\\,\\text{nm}$ light. What is the angular position of the first diffraction minimum, in degrees?',
+      opts:['$\\approx 0.29°$ — from $a\\sin\\theta = \\lambda$, $\\sin\\theta = 5\\times10^{-3}$, $\\theta \\approx 0.287°$','$\\approx 0.57°$ — at $a\\sin\\theta = 2\\lambda$','$\\approx 1.15°$ — at $a\\sin\\theta = 4\\lambda$','$\\approx 0.014°$ — from $a\\sin\\theta = \\lambda/20$'],
+      ans:0,
+      hint:'$a\\sin\\theta_1 = 1\\cdot\\lambda \\Rightarrow \\sin\\theta_1 = 500\\times10^{-9}/10^{-4} = 5\\times10^{-3}$. $\\theta_1 = \\arcsin(0.005) = 0.287°$.' },
+    { type:'num',
+      text:'Q2 — Rayleigh. Hubble Space Telescope: $D = 2.4\\,\\text{m}$, $\\lambda = 500\\,\\text{nm}$. What is $\\theta_\\text{min}$ in microradians? (Round to 2 sig figs.)',
+      ans:0.254, tol:0.02,
+      hint:'$\\theta = 1.22\\lambda/D = 1.22\\times5\\times10^{-7}/2.4 = 2.54\\times10^{-7}\\,\\text{rad} = 0.254\\,\\mu\\text{rad}$.' },
+    { type:'num',
+      text:'Q3 — de Broglie. An electron has kinetic energy $100\\,\\text{eV}$. What is its de Broglie wavelength in Angstroms? ($h=6.6\\times10^{-34}$, $m_e=9.1\\times10^{-31}$)',
+      ans:1.22, tol:0.06,
+      hint:'$p = \\sqrt{2\\times9.1\\times10^{-31}\\times100\\times1.6\\times10^{-19}} \\approx 5.4\\times10^{-24}$. $\\lambda = 6.6\\times10^{-34}/5.4\\times10^{-24} \\approx 1.22\\,\\text{Å}$.' },
+    { type:'mc',
+      text:'Q4 — Schrödinger. Why is $\\psi = \\sin(kx-\\omega t)$ NOT a valid solution to the free-particle Schrödinger equation?',
+      opts:['The Schrödinger equation has $i\\hbar\\,\\partial\\psi/\\partial t$ on the right; a real function like $\\sin$ gives an imaginary right side and a real left side — impossible to satisfy','It is actually a valid solution for particles with zero momentum','It is valid only when $k = \\omega$','$\\sin$ is not periodic enough to satisfy the boundary conditions'],
+      ans:0,
+      hint:'Left side ($-(\\hbar^2/2m)\\partial^2/\\partial x^2$ applied to $\\sin$) gives a real quantity. Right side ($i\\hbar\\partial/\\partial t$ applied to $\\sin$) gives $i\\hbar(-\\omega\\cos)$ — imaginary. Real cannot equal imaginary. Only $\\psi = \\psi_0 e^{i(kx-\\omega t)}$ satisfies the equation.' },
+    { type:'mc',
+      text:'Q5 — LIGO. LIGO bounces light $N \\approx 300$ times in each Fabry-Perot arm cavity. How does this increase the gravitational-wave phase signal?',
+      opts:['Each bounce accumulates additional differential phase; $N$ bounces multiply the total phase shift by $N$, making the effective arm length $NL = 1200\\,\\text{km}$','It increases the laser beam diameter, reducing diffraction losses','It filters out thermal noise by sampling the cavity resonance $N$ times','It increases the operating wavelength by $N$, reducing the required $\\Delta L$'],
+      ans:0,
+      hint:'Each round trip adds phase $4\\pi\\Delta L/\\lambda$. After $N$ bounces: $\\Delta\\phi = 4\\pi N\\Delta L/\\lambda = 4\\pi N hL/\\lambda$. With $N=300$, $L=4\\,\\text{km}$: effective length $= 1200\\,\\text{km}$, multiplying the phase (and thus power signal) by 300.' },
+  ]},
+];
+
+let totalPts=0, maxPts=0;
+const answered={};
+function addPts(key,pts,max){
+  if(answered[key])return;
+  answered[key]=true;
+  totalPts+=pts; maxPts+=max;
+  document.getElementById('scoreEl').textContent=totalPts+' pts';
+  const frac=maxPts>0?totalPts/maxPts:0;
+  document.getElementById('progFill').style.width=(frac*100)+'%';
+}
+
+function buildQuiz(containerId,questions,secKey){
+  const wrap=document.getElementById(containerId); if(!wrap)return;
+  let html='';
+  questions.forEach((q,qi)=>{
+    const key=secKey+'_q'+qi;
+    const hwTag=q.hw?'<span class="q-tag hw">HW</span>':`<span class="q-tag">${q.type==='num'?'Numeric':'Concept'}</span>`;
+    html+=`<div class="q-block" id="qb_${key}"><div class="q-header"><span class="q-num">Q${qi+1}</span>${hwTag}<span class="q-text">${q.text}</span></div>`;
+    if(q.type==='mc'){
+      html+='<div class="opts">';
+      q.opts.forEach((o,oi)=>{
+        html+=`<button class="opt-btn" onclick="checkMC('${key}',${oi},${q.ans},this)">${o}</button>`;
+      });
+      html+='</div>';
+    } else {
+      html+=`<div class="num-input-row"><input type="number" step="any" id="ni_${key}" placeholder="Enter value"><button class="check-btn" onclick="checkNum('${key}',${q.ans},${q.tol})">Check</button></div>`;
+    }
+    html+=`<div class="feedback" id="fb_${key}"></div>`;
+    html+=`<button class="hint-btn" onclick="toggleHint('${key}')">Hint</button><div class="hint-text" id="ht_${key}">${q.hint}</div>`;
+    html+='</div>';
+  });
+  wrap.innerHTML=html;
+  if(window.renderMathInElement) renderMathInElement(wrap,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+}
+
+function checkMC(key,chosen,correct,btn){
+  const block=document.getElementById('qb_'+key);
+  if(block.dataset.done)return;
+  block.dataset.done='1';
+  block.querySelectorAll('.opt-btn').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correct)b.classList.add('correct');
+    else if(i===chosen)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb_'+key);
+  const ok=chosen===correct;
+  fb.className='feedback '+(ok?'ok':'err');
+  fb.textContent=ok?'Correct!':'Incorrect — see the correct answer highlighted above.';
+  fb.style.display='block';
+  addPts(key,ok?1:0,1);
+}
+
+function checkNum(key,ans,tol){
+  const inp=document.getElementById('ni_'+key);
+  const val=parseFloat(inp.value);
+  const block=document.getElementById('qb_'+key);
+  if(block.dataset.done)return;
+  if(isNaN(val)){inp.style.borderColor='var(--err)';return;}
+  block.dataset.done='1';
+  inp.disabled=true;
+  const ok=Math.abs(val-ans)<=tol;
+  const fb=document.getElementById('fb_'+key);
+  fb.className='feedback '+(ok?'ok':'err');
+  fb.textContent=ok?'Correct! Answer: '+ans:'Incorrect. Answer: '+ans+' (±'+tol+')';
+  fb.style.display='block';
+  addPts(key,ok?1:0,1);
+}
+
+function toggleHint(key){
+  const ht=document.getElementById('ht_'+key);
+  ht.style.display=ht.style.display==='block'?'none':'block';
+  if(ht.style.display==='block' && window.renderMathInElement)
+    renderMathInElement(ht,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+}
+
+let currentSec=0;
+function go(n){
+  document.querySelectorAll('.section').forEach((s,i)=>s.classList.toggle('active',i===n));
+  document.querySelectorAll('.stab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  currentSec=n;
+  cancelAnimationFrame(raf0); cancelAnimationFrame(raf1); cancelAnimationFrame(raf2);
+  cancelAnimationFrame(raf3); cancelAnimationFrame(raf4); cancelAnimationFrame(raf5);
+  initInteractives(n);
+  document.querySelector('.scroll').scrollTop=0;
+}
+
+function initInteractives(sec){
+  switch(sec){
+    case 0: initC0(); buildQuiz('quiz0',sections[0].questions,'s0'); break;
+    case 1: initC1(); buildQuiz('quiz1',sections[1].questions,'s1'); break;
+    case 2: initC2(); buildQuiz('quiz2',sections[2].questions,'s2'); break;
+    case 3: initC3(); buildQuiz('quiz3',sections[3].questions,'s3'); break;
+    case 4: initC4(); buildQuiz('quiz4',sections[4].questions,'s4'); break;
+    case 5: initC5(); buildQuiz('quiz5',sections[5].questions,'s5'); break;
+    case 6: buildQuiz('quiz6',sections[6].questions,'s6'); break;
+  }
+}
+
+function renderMath(){
+  if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+}
+window.addEventListener('load',()=>{ initInteractives(0); renderMath(); });
+</script>
+</body>
+</html>
